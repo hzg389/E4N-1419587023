@@ -1,0 +1,257 @@
+/********************************************************************************************
+#Version 1.3#
+		Changes: - HasCommand things changed.
+			 - Units can only put dead bodies in Coroner's Van
+			 - Units can't put persons in burning cars.
+********************************************************************************************/
+
+const char OBJ_CORONER_VAN[] 			= "mod:Prototypes/Vehicles/01 LA Ambulance/coroners_van.e4p";
+const char OBJ_CORONER_VAN2[] 			= "mod:Prototypes/Vehicles/01 LA Ambulance/coroners_van2.e4p";
+const char OBJ_CORONER_VAN3[] 			= "mod:Prototypes/Vehicles/01 LA Ambulance/coroners_van3.e4p";
+const char OBJ_CORONER_VAN4[] 			= "mod:Prototypes/Vehicles/01 LA Ambulance/coroners_van4.e4p";
+const char OBJ_CORONER_VAN5[] 			= "mod:Prototypes/Vehicles/01 LA Ambulance/coroners_van5.e4p";
+const char OBJ_MCU[] 					= "mod:Prototypes/Vehicles/01 LA Ambulance/mass_casualty_unit.e4p";
+const char OBJ_CORONERS_SINGLE[]		= "mod:Prototypes/Persons/01 LA Ambulance/coroners_single.e4p";
+const char HINT_TRANSPORT_DEAD[] 		= "The Coroner Van can only transport dead bodies!";
+
+object PutInCar : CommandScript
+{
+	TargetPoint targetPoint;
+	PutInCar()
+	{
+		SetIcon("putintocar");
+		SetCursor("putintocar");
+		SetValidTargets(ACTOR_VEHICLE);
+		SetGroupID(61);
+	}
+
+	bool CheckGroupVisibility(GameObject *Caller)
+	{
+		if(!Caller->IsValid() || Caller->GetType() != ACTOR_PERSON)
+			return false;
+		Person p(Caller);
+		return p.IsLinkedWithPerson() || p.IsCarryingPerson() || p.IsChildEnabled("stretcher_patient");
+	}
+
+	bool CheckPossible(GameObject *Caller)
+	{
+		if(!Caller->IsValid() || Caller->GetType() != ACTOR_PERSON)
+			return false;
+		Person p(Caller);
+		return p.IsLinkedWithPerson() || p.IsCarryingPerson() || p.IsChildEnabled("stretcher_patient");
+	}
+	
+	bool CheckTarget(GameObject *Caller, Actor *Target, int childID)
+	{
+		if(!Caller->IsValid() || !Target->IsValid() || Target->GetType()!=ACTOR_VEHICLE || Caller->GetType()!=ACTOR_PERSON)
+			return false;
+		
+		Vehicle v(Target);		
+		if (v.GetVehicleType()==VT_NOSQUAD || v.GetFreeTransports() < 1)
+			return false;
+		if(!v.IsDestroyed() && !v.IsBurning() && v.GetEnergy() >= 0.1f * v.GetMaxEnergy())
+		{
+			Person p(Caller);
+			if (p.GetEnteredCarID() != -1 || p.IsContaminated())
+				return false;
+			targetPoint = TARGET_REARDOOR;
+			if (p.IsChildEnabled("stretcher_patient"))
+			{
+				if (v.GetVehicleType() != VT_AMBULANCE_ITW)
+					return false;
+			}
+			else
+			{
+				if (p.IsLinkedWithPerson())
+				{
+					Person linked = p.GetArrested();
+					if (linked.IsValid() && linked.IsContaminated())
+						return false;
+				}
+
+				bool RTW = p.IsLinkedWithPerson() && !p.IsCarryingPerson() && v.GetVehicleType() == VT_AMBULANCE_RTW && (!p.HasCommand("Arrest"));
+				bool ITW = v.GetVehicleType() == VT_AMBULANCE_ITW;
+				bool STW = p.IsLinkedWithPerson() && v.GetVehicleType() == VT_POLICE_STW && (p.HasCommand("Arrest"));
+				bool MTW = p.IsLinkedWithPerson() && v.GetVehicleType() == VT_POLICE_MTW && (p.HasCommand("Arrest"));
+				bool SW = p.IsLinkedWithPerson() && v.GetVehicleType() == VT_POLICE_SW && !v.HasCommand("DummySWATSUVCheck") && (p.HasCommand("Arrest"));
+				bool GTW = p.IsLinkedWithPerson() && v.GetVehicleType() == VT_POLICE_GTW && (p.HasCommand("Arrest"));
+				bool WAW = p.IsLinkedWithPerson() && v.GetVehicleType() == VT_POLICE_WAW && (p.HasCommand("Arrest"));
+				bool PHC = p.IsLinkedWithPerson() && v.GetVehicleType() == VT_POLICE_PHC && v.IsOnGround() && (p.HasCommand("Arrest"));
+				bool TransEvac = v.GetVehicleType() == VT_AMBULANCE_TRANSEVAC && (p.IsCarryingPerson() || p.IsLinkedWithPerson());
+
+				if (!RTW && !ITW && !STW && !PHC && !MTW && !SW && !GTW && !WAW && !TransEvac)
+					return false;
+				else if (SW || ITW || TransEvac || MTW || WAW || GTW || STW)
+					targetPoint = TARGET_PASSENGERDOOR;
+			}
+
+			// sonstige prüfungen (heli gelandet, boot angelegt, etc.)
+			return true;
+		}
+
+		return false;
+	}
+	
+	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		Person p(Caller);
+		Vehicle v(Target);
+		// OldMedicalCar begin
+		bool omcTr = false;
+		if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_lafd_pt.e4p") == 0) omcTr = true;
+		if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_vwt1_pt.e4p") == 0) omcTr = true;
+		if (omcTr)
+		{
+			bool omcStable = true;
+			if (p.IsCarryingPerson())
+			{
+				Person omcCarried = p.GetCarried();
+				if (omcCarried.IsValid() && (omcCarried.IsDead() || omcCarried.IsComatose() || omcCarried.GetLife() < 0.5f * omcCarried.GetMaxLife()))
+					omcStable = false;
+			}
+			else if (p.IsChildEnabled("stretcher_patient"))
+			{
+				Actor omcA = Game::GetActor(p.GetUserData());
+				if (omcA.IsValid() && omcA.GetType() == ACTOR_PERSON)
+				{
+					Person omcP(&omcA);
+					if (omcP.IsDead() || omcP.IsComatose() || omcP.GetLife() < 0.5f * omcP.GetMaxLife())
+						omcStable = false;
+				}
+			}
+			if (!omcStable)
+			{
+				Mission::PlayHint("Patient transport only takes stable patients - call an ambulance!");
+				return;
+			}
+		}
+		// OldMedicalCar end
+		// OldMedicalCar rear begin
+		if (v.HasCommand("DummyOmcRealDoors") && p.IsCarryingPerson())
+		{
+			Vector omcRear = v.GetTargetPoint(Caller, TARGET_REARDOOR);
+			Caller->PushActionMove(ACTION_NEWLIST, omcRear);
+			Caller->PushActionTurnTo(ACTION_APPEND, Target);
+			Caller->PushActionPutInCar(ACTION_APPEND, Target);
+			return;
+		}
+		// OldMedicalCar rear end
+
+		if (p.IsChildEnabled("stretcher_patient"))
+		{
+			if (StrCompare(p.GetPrototypeFileName(), OBJ_CORONERS_SINGLE) != 0 &&
+			(StrCompare(v.GetPrototypeFileName(), OBJ_CORONER_VAN) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CORONER_VAN2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CORONER_VAN3) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CORONER_VAN4) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CORONER_VAN5) == 0))
+			{	Mission::PlayHint(HINT_TRANSPORT_DEAD);		return;		}
+			else if (StrCompare(Caller->GetPrototypeFileName(), OBJ_CORONERS_SINGLE) == 0 && StrCompare(v.GetPrototypeFileName(), OBJ_MCU) == 0)
+			{		Mission::PlayHint("Dead bodies cannot be transported in the MCU");	return;		}
+
+			Vector TargetPos = Target->GetTargetPoint(Caller, targetPoint);
+			Caller->PushActionMove(ACTION_NEWLIST, TargetPos);
+			Caller->PushActionTurnTo(ACTION_APPEND, Target);
+			Caller->PushActionExecuteCommand(ACTION_APPEND, "DummyPutStretcherInCar", Target, 0, false);
+		}
+		else
+		{
+			if (p.IsCarryingPerson())
+			{
+				Person carried = p.GetCarried();
+				bool carriedClassified = false;
+				if (carried.IsClassified())
+					carriedClassified = true;
+				if(!carriedClassified && (v.GetVehicleType() == VT_AMBULANCE_ITW || v.GetVehicleType() == VT_AMBULANCE_RTW || v.GetVehicleType() == VT_AMBULANCE_RHC))
+				{
+					ScriptInterface::ShowMessageTickerTextForSinglePlayer(Caller, "ALLM_CLASSIFY_FIRST");
+					return;
+				}
+			}
+
+			Vector TargetPos = Target->GetTargetPoint(Caller, targetPoint);
+		
+			// fahrzeug muss verfolgt werden wenn es sich bewegt
+			Caller->PushActionMove(ACTION_NEWLIST, TargetPos);
+			Caller->PushActionTurnTo(ACTION_APPEND, Target);
+			Caller->PushActionPutInCar(ACTION_APPEND, Target);
+		}
+	}
+};
+
+object DummyPutStretcherInCar : CommandScript
+{
+	DummyPutStretcherInCar()
+	{}
+
+	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		Vehicle v(Target);
+		Person p(Caller);
+		if (childID == 0)
+		{
+			if(v.IsMoving())	v.PushActionWait(ACTION_NEWLIST, .1f);
+			v.PlayAnimOpenDoor(DAT_SPECIAL, 1.f, Caller);
+			p.SetCommandable(false);
+			p.PushActionWait(ACTION_APPEND, 1.f);
+			if (v.GetVehicleType() == VT_AMBULANCE_ITW)
+				p.PushActionExecuteCommand(ACTION_APPEND, "DummyPutStretcherInCar", Target, 2, false);
+			else
+				p.PushActionExecuteCommand(ACTION_APPEND, "DummyPutStretcherInCar", Target, 1, false);
+		}
+		if (childID == 1 || childID == 2)
+		{
+			if(v.GetFreeTransports() > 0)
+			{
+				Actor aP = Game::GetActor(p.GetUserData());
+				if (aP.IsValid() && aP.GetType() == ACTOR_PERSON)
+				{
+					Person pT(&aP);
+					pT.ClearFlag(OF_HIDDEN);
+					v.AddTransport(&pT);
+		// OldMedicalCar split begin
+				if (v.HasCommand("DummyOmcRealDoors"))
+				{
+					Person omcSq(Caller);
+					Person omcSd = Game::CreatePerson(omcSq.GetPrototypeFileName(), "OmcSplit");
+					if (omcSd.IsValid())
+					{
+						omcSd.SetPosition(Caller->GetPosition());
+						omcSd.SetChildEnabled("stretcher_patient", false);
+						omcSd.SetChildEnabled("stretcher", false);
+						omcSd.SetSelectable(false);
+						omcSd.SetCommandable(false);
+						omcSd.PushActionTurnTo(ACTION_NEWLIST, Target);
+						omcSd.PushActionSwitchAnim(ACTION_APPEND, "useobjmid");
+						omcSd.PushActionWait(ACTION_APPEND, 1.2f);
+						omcSd.PushActionDeleteOwner(ACTION_APPEND);
+					}
+				}
+		// OldMedicalCar split end
+
+
+				}
+				else
+				{
+					System::Error("DummyPutStretcherInCar(): Error finding patient actor for %s %i", p.GetName(), p.GetUserData());	
+					return;
+				}
+			}
+			else	{	p.SetCommandable(true);		return;		}
+
+			p.SetCommandable(true);
+			p.SetChildEnabled("stretcher_patient", false);
+			v.PlayAnimCloseDoor(DAT_SPECIAL, 1.f, Caller);
+			if (childID == 1)
+			{
+				v.PlayAnimCloseDoor(DAT_SPECIAL, 1.f, Caller);
+				p.PushActionExecuteCommand(ACTION_NEWLIST, "PcmdDropStretcher", &v, 0, false);
+			}
+			else if (childID == 2)
+			{
+				p.SetChildEnabled("stretcher", true);
+				p.AssignCommand("PcmdDropStretcher");
+			}
+		}
+	}
+};

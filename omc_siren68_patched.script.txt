@@ -1,0 +1,2215 @@
+/********************************************************************************************
+#Version 2.7#
+	Includes: All Sirens Commands
+
+	- VcmdSiren
+	- DummyUpdatePos
+	- DummyDisableSiren
+	- DummyFindPath
+	- DummyHasSiren
+
+	Script by Bass-Ti
+	Modified by Hoppah
+********************************************************************************************/
+
+const char CMD_AUTOSIREN_OFF[]		= "VcmdAutoSirenOff";
+const char EACTION_FINDPATH[] 		= "EActionFindPath";
+const char EACTION_EXTINGUISH[] 	= "EActionExtinguish";
+const char DUMMY_HASSIREN[] 		= "DummyHasSiren";
+const char DUMMY_UPDATEPOS[] 		= "DummyUpdatePos";
+const char DUMMY_FINDPATH[] 		= "DummyFindPath";
+const char DUMMY_HOSESON[] 			= "DummyHosesAreOn";
+const char NAME_DUMMYOBJECT[] 		= "HelpingObjekt_Hoppah";
+const char DUMMY_GETTIL[] 			= "DummyGetTiller";
+
+const char OBJ_EMSCAR3[] = "mod:Prototypes/Vehicles/01 LA Ambulance/cv_ems3.e4p";
+const char OBJ_EMSCAR4[] = "mod:Prototypes/Vehicles/01 LA Ambulance/fury76_ems.e4p";
+const char OBJ_EMSCAR5[] = "mod:Prototypes/Vehicles/01 LA Ambulance/catalina_ems.e4p";
+const char OBJ_EMSCAR6[] = "mod:Prototypes/Vehicles/01 LA Ambulance/monterey72_ems.e4p";
+const char OBJ_AMBULANCE06_BLS1[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06.e4p";
+const char OBJ_AMBULANCE06_BLS2[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_bls2.e4p";
+const char OBJ_AMBULANCE06_ALS1[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als1.e4p";
+const char OBJ_AMBULANCE06_ALS2[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als2.e4p";
+const char OBJ_AMBULANCE06_ALS3[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als3.e4p";
+const char OBJ_AMBULANCE06_ALS4[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als4.e4p";
+const char OBJ_AMBULANCE06_ALS5[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als5.e4p";
+const char OBJ_AMBULANCE07_BLS1[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_bls1.e4p";
+const char OBJ_AMBULANCE07_BLS2[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_bls2.e4p";
+const char OBJ_AMBULANCE07_ALS1[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_als1.e4p";
+const char OBJ_AMBULANCE07_ALS2[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_als2.e4p";
+const char OBJ_AMBULANCE07_ALS3[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_als3.e4p";
+const char OBJ_AMBULANCE08_BLS1[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance08_bls1.e4p";
+const char OBJ_AMBULANCE08_BLS2[] = "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance08_bls2.e4p";
+const char OBJ_PRIVATE_AMBULANCE01[] = "mod:Prototypes/Vehicles/01 LA Ambulance/private_ambulance01.e4p";
+const char OBJ_PRIVATE_AMBULANCE03[] = "mod:Prototypes/Vehicles/01 LA Ambulance/private_ambulance03.e4p";
+const char OBJ_ENGINE08[] = "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine08.e4p";
+const char OBJ_ENGINE09[] = "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine09.e4p";
+const char OBJ_ENGINE_CROWN01[]	= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_crown01.e4p";
+const char OBJ_ENGINE_CROWN02[]	= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_crown02.e4p";
+const char OBJ_ENGINE_CROWN03[]	= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_crown03.e4p";
+const char OBJ_ENGINE_SEAGRAVE01[] = "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_seagrave01.e4p";
+const char OBJ_ENGINE_SEAGRAVE02[] = "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_seagrave02.e4p";
+const char OBJ_ENGINE_WARD01[] = "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_ward01.e4p";
+const char OBJ_ENGINE_VAN_PELT01[] = "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_van_pelt01.e4p";
+const char OBJ_ENGINE_COUNTY01[] = "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_county_kme.e4p";
+const char OBJ_ENGINE_COUNTY02[] = "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_county_kme.e4p";
+const char OBJ_TILLER2[] = "mod:Prototypes/Vehicles/02 LA Fire Department/tiller_cabin2.e4p";
+const char OBJ_TILLER3[] = "mod:Prototypes/Vehicles/02 LA Fire Department/tiller_cabin3.e4p";
+const char OBJ_TILLER4[] = "mod:Prototypes/Vehicles/02 LA Fire Department/tiller_cabin4.e4p";
+const char OBJ_FOAMCARRIER[] = "mod:Prototypes/Vehicles/02 LA Fire Department/foam_tender.e4p";
+const char OBJ_HAZMAT[] = "mod:Prototypes/Vehicles/02 LA Fire Department/hazmat_squad.e4p";
+const char OBJ_HAZMAT2[] = "mod:Prototypes/Vehicles/02 LA Fire Department/hazmat_squad2.e4p";
+const char OBJ_HEAVY_UTILITY[] = "mod:Prototypes/Vehicles/02 LA Fire Department/heavy_utility.e4p";
+const char OBJ_BRUSH2[] = "mod:Prototypes/Vehicles/02 LA Fire Department/brush_truck2.e4p";
+const char OBJ_CRASHTENDER[] = "mod:Prototypes/Vehicles/02 LA Fire Department/crashtender.e4p";
+const char OBJ_USAR[] = "mod:Prototypes/Vehicles/02 LA Fire Department/usar_squad.e4p";
+const char OBJ_MCU01[] = "mod:Prototypes/Vehicles/01 LA Ambulance/mass_casualty_unit.e4p";
+const char OBJ_BCV3[] = "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle3.e4p";
+const char OBJ_BCV4[] = "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle4.e4p";
+const char OBJ_BCV5[] = "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle5.e4p";
+const char OBJ_BCV6[] = "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle6.e4p";
+const char OBJ_BCV7[] = "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle7.e4p";
+const char OBJ_SWR[] = "mod:Prototypes/Vehicles/02 LA Fire Department/swr_truck.e4p";
+const char OBJ_HES[] = "mod:Prototypes/Vehicles/02 LA Fire Department/heavy_equipment_squad.e4p";
+const char OBJ_HES2[] = "mod:Prototypes/Vehicles/02 LA Fire Department/heavy_equipment_squad2.e4p";
+const char OBJ_HES3[] = "mod:Prototypes/Vehicles/02 LA Fire Department/heavy_equipment_squad3.e4p";
+const char OBJ_USFS01[] = "mod:Prototypes/Vehicles/02 LA Fire Department/usfs_utility.e4p";
+const char OBJ_USFS02[] = "mod:Prototypes/Vehicles/02 LA Fire Department/usfs_engine.e4p";
+const char OBJ_USFS03[] = "mod:Prototypes/Vehicles/02 LA Fire Department/usfs_utility2.e4p";
+const char OBJ_USFS04[] = "mod:Prototypes/Vehicles/02 LA Fire Department/usfs_engine2.e4p";
+const char OBJ_LAPD_SUV2[] = "mod:Prototypes/Vehicles/03 LA Police/suv_lapd2.e4p";
+const char OBJ_LAPD_SUV5[] = "mod:Prototypes/Vehicles/03 LA Police/suv_lapd5.e4p";
+const char OBJ_LAPD_SUV6[] = "mod:Prototypes/Vehicles/03 LA Police/suv_lapd6.e4p";
+const char OBJ_LAPD_FURY[] = "mod:Prototypes/Vehicles/03 LA Police/lapd_fury78.e4p";
+const char OBJ_LAPD_FURY2[] = "mod:Prototypes/Vehicles/03 LA Police/lapd_fury76.e4p";
+const char OBJ_LAPD_AMC[] = "mod:Prototypes/Vehicles/03 LA Police/lapd_matador74.e4p";
+const char LAPD_WAGON_IMPALA[] = "mod:Prototypes/Vehicles/03 LA Police/lapd_wagon_impala.e4p";
+const char OBJ_LAPD_UMPC_FURY[] = "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_fury78.e4p";
+const char OBJ_LAPD_UMPC_FURY2[] = "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_fury76.e4p";
+const char OBJ_LAPP_ASPEN[] = "mod:Prototypes/Vehicles/03 LA Police/lapp_aspen.e4p";
+const char OBJ_LAPP_FURY78[] = "mod:Prototypes/Vehicles/03 LA Police/lapp_fury78.e4p";
+const char OBJ_LAAP_CAPRICE86[] = "mod:Prototypes/Vehicles/03 LA Police/laap_caprice86.e4p";
+const char OBJ_LAAP_CAPRICE89[] = "mod:Prototypes/Vehicles/03 LA Police/laap_caprice89.e4p";
+const char OBJ_LAAP_LEBARON[] = "mod:Prototypes/Vehicles/03 LA Police/laap_lebaron81.e4p";
+const char OBJ_LAAP_MALIBU79[] = "mod:Prototypes/Vehicles/03 LA Police/laap_malibu79.e4p";
+const char OBJ_LAAP_NOVA[] = "mod:Prototypes/Vehicles/03 LA Police/laap_nova78.e4p";
+const char OBJ_LAAP_MAVERICK[] = "mod:Prototypes/Vehicles/03 LA Police/laap_maverick77.e4p";
+const char OBJ_CV_CHP[] = "mod:Prototypes/Vehicles/03 LA Police/cv_chp.e4p";
+const char OBJ_CV_CHP2[] = "mod:Prototypes/Vehicles/03 LA Police/cv_chp2.e4p";
+const char OBJ_CV_CHP3[] = "mod:Prototypes/Vehicles/03 LA Police/cv_chp3.e4p";
+const char OBJ_CHP_CAPRICE[] = "mod:Prototypes/Vehicles/03 LA Police/chp_caprice.e4p";
+const char OBJ_CHP_CAPRICE2[] = "mod:Prototypes/Vehicles/03 LA Police/chp_caprice2.e4p";
+const char OBJ_CHP_CAPRICE3[] = "mod:Prototypes/Vehicles/03 LA Police/chp_caprice3.e4p";
+const char OBJ_CHP_CAPRICE89[] = "mod:Prototypes/Vehicles/03 LA Police/chp_caprice89.e4p";
+const char OBJ_CHP_CAPRICE89_SLICKTOP[] = "mod:Prototypes/Vehicles/03 LA Police/chp_caprice89_slicktop.e4p";
+const char OBJ_CHP_LTD91[] = "mod:Prototypes/Vehicles/03 LA Police/chp_ltd.e4p";
+const char OBJ_CHP_LTD91_SLICKTOP[] = "mod:Prototypes/Vehicles/03 LA Police/chp_ltd_slicktop.e4p";
+const char OBJ_CHP_LTD84[] = "mod:Prototypes/Vehicles/03 LA Police/chp_ltd84.e4p";
+const char OBJ_CHP_MUSTANG[] = "mod:Prototypes/Vehicles/03 LA Police/chp_mustang.e4p";
+const char OBJ_CHP_MUSTANG2[] = "mod:Prototypes/Vehicles/03 LA Police/chp_mustang2.e4p";
+const char OBJ_CHP_MUSTANG82[] = "mod:Prototypes/Vehicles/03 LA Police/chp_mustang82.e4p";
+const char OBJ_CHP_MUSTANG85[] = "mod:Prototypes/Vehicles/03 LA Police/chp_mustang85.e4p";
+const char OBJ_CHP_CAMARO[] = "mod:Prototypes/Vehicles/03 LA Police/chp_camaro.e4p";
+const char OBJ_CHP_DIPLOMAT[] = "mod:Prototypes/Vehicles/03 LA Police/chp_diplomat.e4p";
+const char OBJ_CHP_DIPLOMAT2[] = "mod:Prototypes/Vehicles/03 LA Police/chp_diplomat2.e4p";
+const char OBJ_CHP_REGIS[] = "mod:Prototypes/Vehicles/03 LA Police/chp_st_regis.e4p";
+const char OBJ_CHP_MONACO74[] = "mod:Prototypes/Vehicles/03 LA Police/chp_monaco74.e4p";
+const char OBJ_CHP_MONACO78[] = "mod:Prototypes/Vehicles/03 LA Police/chp_monaco.e4p";
+const char OBJ_CHP_CORONET[] = "mod:Prototypes/Vehicles/03 LA Police/chp_coronet.e4p";
+const char OBJ_CHP_IMPALA82[] = "mod:Prototypes/Vehicles/03 LA Police/chp_impala82.e4p";
+const char OBJ_CV_LASD[] = "mod:Prototypes/Vehicles/03 LA Police/cv_lasd.e4p";
+const char OBJ_LASD_CAPRICE89[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice89.e4p";
+const char OBJ_LASD_CAPRICE[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice.e4p";
+const char OBJ_LASD_CAPRICE91[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice91.e4p";
+const char OBJ_LASD_CAPRICE92_ALT1[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice92_alt1.e4p";
+const char OBJ_LASD_CAPRICE93_ALT1[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice93_alt1.e4p";
+const char OBJ_LASD_CAPRICE94[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice94.e4p";
+const char OBJ_LASD_CAPRICE94_ALT1[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice94_alt1.e4p";
+const char OBJ_LASD_GRAN_FURY[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_gran_fury.e4p";
+const char OBJ_LASD_VOLARE[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_volare77.e4p";
+const char OBJ_LASD_AMC[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_matador74.e4p";
+const char OBJ_LASD_FURY[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_fury76.e4p";
+const char OBJ_LASD_NOVA78[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_nova78.e4p";
+const char OBJ_LASD_MALIBU80[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_malibu80.e4p";
+const char OBJ_LASD_MALIBU79[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_malibu79.e4p";
+const char OBJ_LASD_UMPC_MALIBU80[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_umpc_malibu80.e4p";
+const char OBJ_LASD_MALIBU82[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_malibu82.e4p";
+const char OBJ_SUV_LASD[] = "mod:Prototypes/Vehicles/03 LA Police/suv_lasd.e4p";
+const char OBJ_LASD_VAN[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_van.e4p";
+const char OBJ_LASD_VAN2[] = "mod:Prototypes/Vehicles/03 LA Police/lasd_van2.e4p";
+
+int DummyGroup = 23;
+
+// OldMedicalCar siren begin
+const char OMC_SIREN_US0[] = "mod:Audio/FX/Sirens/PA20/Siren01 alternate.wav";
+const char OMC_SIREN_US1[] = "mod:Audio/FX/Sirens/PA20/Siren02 alternate.wav";
+const char OMC_SIREN_US2[] = "mod:Audio/FX/Sirens/PA20/Siren03 alternate mech hilo.wav";
+const char OMC_SIREN_US3[] = "mod:Audio/FX/Sirens/omc_siren_q.wav";
+const char OMC_SIREN_US4[] = "mod:Audio/FX/Sirens/omc_siren_q_pulse.wav";
+const char OMC_SIREN_US5[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_wail.wav";
+const char OMC_SIREN_US6[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_hilo.wav";
+const char OMC_SIR_US0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_lafd.e4p";
+const char OMC_SIR_US1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_harbor.e4p";
+const char OMC_SIR_US2[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_crown.e4p";
+const char OMC_SIR_US3[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_fire.e4p";
+const char OMC_SIR_US4[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_lafd_ht.e4p";
+const char OMC_SIR_US5[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_lafd_pt.e4p";
+const char OMC_SIREN_RU0[] = "mod:Audio/FX/Sirens/omc_ussr_mod_siren0.wav";
+const char OMC_SIREN_RU1[] = "mod:Audio/FX/Sirens/omc_ussr_mod_siren1.wav";
+const char OMC_SIREN_RU2[] = "mod:Audio/FX/Sirens/omc_siren_ussr.wav";
+const char OMC_SIR_RU0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz2403_1977.e4p";
+const char OMC_SIR_RU1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz2403_80s.e4p";
+const char OMC_SIREN_C400[] = "mod:Audio/FX/Sirens/omc_siren_c40.wav";
+const char OMC_SIREN_C401[] = "mod:Audio/FX/Sirens/omc_siren_c40bell.wav";
+const char OMC_SIREN_C402[] = "mod:Audio/FX/Sirens/omc_u34_mech_small_1940_wail.wav";
+const char OMC_SIREN_C403[] = "mod:Audio/FX/Sirens/omc_u34_mech_small_1940_short.wav";
+const char OMC_SIREN_C404[] = "mod:Audio/FX/Sirens/omc_u34_gumball_combo_handbell.wav";
+const char OMC_SIR_C400[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_ht41.e4p";
+const char OMC_SIR_C401[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_fire50.e4p";
+const char OMC_SIR_C402[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_light50.e4p";
+const char OMC_SIR_C403[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v208.e4p";
+const char OMC_SIR_C404[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v209.e4p";
+const char OMC_SIR_C405[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v226.e4p";
+const char OMC_SIREN_ARMY0[] = "mod:Audio/FX/Sirens/omc_siren_army1.wav";
+const char OMC_SIREN_ARMY1[] = "mod:Audio/FX/Sirens/omc_siren_army2.wav";
+const char OMC_SIR_ARMY0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wc54.e4p";
+const char OMC_SIR_ARMY1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wc54_winter.e4p";
+const char OMC_SIREN_YU0[] = "mod:Audio/FX/Sirens/omc_siren_yu2t.wav";
+const char OMC_SIREN_YU1[] = "mod:Audio/FX/Sirens/omc_siren_yuwail.wav";
+const char OMC_SIR_YU0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_lada1300.e4p";
+const char OMC_SIR_YU1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_p13_rural.e4p";
+const char OMC_SIREN_DE0[] = "mod:Audio/FX/Sirens/omc_siren_de1.wav";
+const char OMC_SIREN_DE1[] = "mod:Audio/FX/Sirens/omc_siren_de2.wav";
+const char OMC_SIREN_DE2[] = "mod:Audio/FX/Sirens/omc_u34_eu_two_tone_std.wav";
+const char OMC_SIREN_DE3[] = "mod:Audio/FX/Sirens/omc_u34_eu_two_tone_fast.wav";
+const char OMC_SIR_DE0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_vwt1.e4p";
+const char OMC_SIR_DE1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_vwt1_pt.e4p";
+const char OMC_SIR_DE2[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_p12_fire_brigade.e4p";
+const char OMC_SIR_DE3[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v220.e4p";
+const char OMC_SIREN_S600[] = "mod:Audio/FX/Sirens/omc_v5_brass_fire_bell.wav";
+const char OMC_SIREN_S601[] = "mod:Audio/FX/Sirens/omc_v5_elec_wail_1965.wav";
+const char OMC_SIREN_S602[] = "mod:Audio/FX/Sirens/omc_v5_elec_yelp_1965.wav";
+const char OMC_SIREN_S603[] = "mod:Audio/FX/Sirens/omc_v5_mech_coaster_wail.wav";
+const char OMC_SIREN_S604[] = "mod:Audio/FX/Sirens/omc_v5_mech_pedal_burst.wav";
+const char OMC_SIREN_S605[] = "mod:Audio/FX/Sirens/omc_v5_elec_wail_1967.wav";
+const char OMC_SIREN_S606[] = "mod:Audio/FX/Sirens/omc_v5_heavy_air_horn.wav";
+const char OMC_SIREN_S607[] = "mod:Audio/FX/Sirens/omc_v5_elec_yelp_1966.wav";
+const char OMC_SIREN_S608[] = "mod:Audio/FX/Sirens/omc_v7_d29a_director_electronic_yelp_1967.wav";
+const char OMC_SIREN_S609[] = "mod:Audio/FX/Sirens/omc_v7_d29a_federal_coaster_wail_1956.wav";
+const char OMC_SIREN_S6010[] = "mod:Audio/FX/Sirens/omc_v7_d29a_mech_wail_bell_1962.wav";
+const char OMC_SIREN_S6011[] = "mod:Audio/FX/Sirens/omc_v7_d29b_elec_yelp_1966.wav";
+const char OMC_SIREN_S6012[] = "mod:Audio/FX/Sirens/omc_v7_d29b_mech_police_wail_1958.wav";
+const char OMC_SIREN_S6013[] = "mod:Audio/FX/Sirens/omc_v7_d35_federal_pa20_wail.wav";
+const char OMC_SIREN_S6014[] = "mod:Audio/FX/Sirens/omc_v7_d35_federal_q2b_wail.wav";
+const char OMC_SIREN_S6015[] = "mod:Audio/FX/Sirens/omc_v7_d38_bm_fender_coaster_1956.wav";
+const char OMC_SIREN_S6016[] = "mod:Audio/FX/Sirens/omc_v7_d38_fbi_concealed_siren_1960.wav";
+const char OMC_SIREN_S6017[] = "mod:Audio/FX/Sirens/omc_u34_mech_coaster_q_coast.wav";
+const char OMC_SIREN_S6018[] = "mod:Audio/FX/Sirens/omc_u34_gumball_combo_wail.wav";
+const char OMC_SIREN_S6019[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_wail.wav";
+const char OMC_SIREN_S6020[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_yelp.wav";
+const char OMC_SIR_S600[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_engine_open_1958.e4p";
+const char OMC_SIR_S601[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_engine_closed_1965.e4p";
+const char OMC_SIR_S602[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_county_1962.e4p";
+const char OMC_SIR_S603[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_engine_conv_1952.e4p";
+const char OMC_SIR_S604[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_rescue_squad_1960.e4p";
+const char OMC_SIR_S605[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_light_air_1963.e4p";
+const char OMC_SIR_S606[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heavy_utility_1967.e4p";
+const char OMC_SIR_S607[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_quad_1960.e4p";
+const char OMC_SIR_S608[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_brush_patrol_1962.e4p";
+const char OMC_SIR_S609[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_rescue_pumper_1964.e4p";
+const char OMC_SIR_S6010[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_city_bw_1958.e4p";
+const char OMC_SIR_S6011[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_highway_1956.e4p";
+const char OMC_SIR_S6012[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_sheriff_1962.e4p";
+const char OMC_SIR_S6013[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_unmarked_1964.e4p";
+const char OMC_SIR_S6014[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_twin_1966.e4p";
+const char OMC_SIR_S6015[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_1959.e4p";
+const char OMC_SIR_S6016[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_carryall_1964.e4p";
+const char OMC_SIR_S6017[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_patrol_combo_1962.e4p";
+const char OMC_SIR_S6018[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_paddy_wagon_1956.e4p";
+const char OMC_SIR_S6019[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_prisoner_van_1964_sheriff.e4p";
+const char OMC_SIR_S6020[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_personnel_bus_1962.e4p";
+const char OMC_SIR_S6021[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_riot_truck_1967_swat.e4p";
+const char OMC_SIR_S6022[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_armored_car_1963_swat.e4p";
+const char OMC_SIR_S6023[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_emergency_truck_1965.e4p";
+const char OMC_SIR_S6024[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_command_post_1962.e4p";
+const char OMC_SIR_S6025[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_paddy_wagon_1956.e4p";
+const char OMC_SIR_S6026[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_prisoner_van_1964_sheriff.e4p";
+const char OMC_SIR_S6027[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_personnel_bus_1962.e4p";
+const char OMC_SIR_S6028[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_riot_truck_1967_swat.e4p";
+const char OMC_SIR_S6029[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_armored_car_1963_swat.e4p";
+const char OMC_SIR_S6030[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_emergency_truck_1965.e4p";
+const char OMC_SIR_S6031[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_command_post_1962.e4p";
+const char OMC_SIR_S6032[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv56_city.e4p";
+const char OMC_SIR_S6033[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv62_sheriff.e4p";
+const char OMC_SIR_S6034[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv_cn_traffic.e4p";
+const char OMC_SIR_S6035[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_fbi52_unmarked.e4p";
+const char OMC_SIR_S6036[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_fbi59_unmarked.e4p";
+const char OMC_SIR_S6037[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_fbi64_unmarked.e4p";
+const char OMC_SIR_S6038[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_lafd_ra_dodge.e4p";
+const char OMC_SIR_S6039[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_lafd_ra_chevy.e4p";
+const char OMC_SIR_S6040[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v210.e4p";
+const char OMC_SIR_S6041[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v211.e4p";
+const char OMC_SIR_S6042[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v212.e4p";
+const char OMC_SIR_S6043[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v213.e4p";
+const char OMC_SIR_S6044[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v214.e4p";
+const char OMC_SIR_S6045[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v215.e4p";
+const char OMC_SIR_S6046[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v216.e4p";
+const char OMC_SIR_S6047[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v217.e4p";
+const char OMC_SIR_S6048[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v218.e4p";
+const char OMC_SIR_S6049[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v219.e4p";
+const char OMC_SIR_S6050[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v221.e4p";
+const char OMC_SIR_S6051[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v222.e4p";
+const char OMC_SIR_S6052[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v223.e4p";
+const char OMC_SIR_S6053[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v224.e4p";
+const char OMC_SIR_S6054[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v225.e4p";
+const char OMC_SIR_S6055[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v227.e4p";
+const char OMC_SIR_S6056[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v228.e4p";
+const char OMC_SIR_S6057[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v229.e4p";
+const char OMC_SIREN_K400[] = "mod:Audio/FX/Sirens/omc_k_us_mech_small_1940.wav";
+const char OMC_SIREN_K401[] = "mod:Audio/FX/Sirens/omc_k_us_mech_growl.wav";
+const char OMC_SIREN_K402[] = "mod:Audio/FX/Sirens/omc_k_us_fire_bell.wav";
+const char OMC_SIREN_K403[] = "mod:Audio/FX/Sirens/omc_u34_mech_small_1940_wail.wav";
+const char OMC_SIREN_K404[] = "mod:Audio/FX/Sirens/omc_u34_mech_small_1940_short.wav";
+const char OMC_SIREN_K405[] = "mod:Audio/FX/Sirens/omc_u34_fire_bell_single.wav";
+const char OMC_SIR_K400[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_sd46_ambulance.e4p";
+const char OMC_SIR_K401[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_sd46_fire.e4p";
+const char OMC_SIR_K402[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_m170_army.e4p";
+const char OMC_SIR_K403[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v230.e4p";
+const char OMC_SIREN_KC0[] = "mod:Audio/FX/Sirens/omc_kc_martinshorn_1970s.wav";
+const char OMC_SIR_KC0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw7_t2.e4p";
+const char OMC_SIR_KC1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_rtw_t2.e4p";
+const char OMC_SIREN_KD10[] = "mod:Audio/FX/Sirens/omc_kd1_ussr_siren_c3b.wav";
+const char OMC_SIR_KD10[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_uaz452_03.e4p";
+const char OMC_SIR_KD11[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_uaz452_army.e4p";
+const char OMC_SIREN_KD20[] = "mod:Audio/FX/Sirens/omc_kd2_ussr_mech_siren_1960s.wav";
+const char OMC_SIREN_KD21[] = "mod:Audio/FX/Sirens/omc_kd2_ussr_sgu60_electronic_1970.wav";
+const char OMC_SIR_KD20[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz21_mil.e4p";
+const char OMC_SIR_KD21[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz21_gai.e4p";
+const char OMC_SIREN_KD30[] = "mod:Audio/FX/Sirens/omc_kd3_ussr_gas_siren_63a.wav";
+const char OMC_SIREN_KD31[] = "mod:Audio/FX/Sirens/omc_kd3_ussr_sgu60_wail.wav";
+const char OMC_SIR_KD30[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_zil130_city.e4p";
+const char OMC_SIR_KD31[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_zil130_vol.e4p";
+const char OMC_SIREN_KDE0[] = "mod:Audio/FX/Sirens/omc_k_de_two_tone_fire.wav";
+const char OMC_SIREN_KDE1[] = "mod:Audio/FX/Sirens/omc_k_de_two_tone_country.wav";
+const char OMC_SIREN_KDE2[] = "mod:Audio/FX/Sirens/omc_u34_eu_two_tone_std.wav";
+const char OMC_SIREN_KDE3[] = "mod:Audio/FX/Sirens/omc_u34_eu_two_tone_fast.wav";
+const char OMC_SIR_KDE0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw_l409.e4p";
+const char OMC_SIR_KDE1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw_vwlt.e4p";
+const char OMC_SIR_KDE2[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw_hanomag.e4p";
+const char OMC_SIREN_KEL0[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_wail.wav";
+const char OMC_SIREN_KEL1[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_yelp.wav";
+const char OMC_SIREN_KEL2[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_hilo.wav";
+const char OMC_SIREN_KEL3[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_wail.wav";
+const char OMC_SIREN_KEL4[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_yelp.wav";
+const char OMC_SIREN_KEL5[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_hilo.wav";
+const char OMC_SIR_KEL0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_pursuit69.e4p";
+const char OMC_SIR_KEL1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_pursuit71.e4p";
+const char OMC_SIREN_KELAMB0[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_wail.wav";
+const char OMC_SIREN_KELAMB1[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_yelp.wav";
+const char OMC_SIREN_KELAMB2[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_hilo.wav";
+const char OMC_SIREN_KELAMB3[] = "mod:Audio/FX/Sirens/omc_k_us_air_horn.wav";
+const char OMC_SIREN_KELAMB4[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_wail.wav";
+const char OMC_SIREN_KELAMB5[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_yelp.wav";
+const char OMC_SIREN_KELAMB6[] = "mod:Audio/FX/Sirens/omc_u34_roof_speaker_1966_hilo.wav";
+const char OMC_SIR_KELAMB0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_als_box74.e4p";
+const char OMC_SIR_KELAMB1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_als_type2_74.e4p";
+const char OMC_SIR_KELAMB2[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_als_wagon72.e4p";
+const char OMC_SIR_KELAMB3[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w300_rescue.e4p";
+const char OMC_SIR_KELAMB4[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v231.e4p";
+const char OMC_SIREN_KEU0[] = "mod:Audio/FX/Sirens/omc_k_fr_two_tone_police.wav";
+const char OMC_SIREN_KEU1[] = "mod:Audio/FX/Sirens/omc_k_it_two_tone.wav";
+const char OMC_SIREN_KEU2[] = "mod:Audio/FX/Sirens/omc_k_nl_two_tone.wav";
+const char OMC_SIREN_KEU3[] = "mod:Audio/FX/Sirens/omc_k_uk_two_tone.wav";
+const char OMC_SIREN_KEU4[] = "mod:Audio/FX/Sirens/omc_u34_eu_two_tone_std.wav";
+const char OMC_SIREN_KEU5[] = "mod:Audio/FX/Sirens/omc_u34_eu_two_tone_fast.wav";
+const char OMC_SIR_KEU0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_med_2cv.e4p";
+const char OMC_SIR_KEU1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_med_moke.e4p";
+const char OMC_SIREN_KH20[] = "mod:Audio/FX/Sirens/omc_kh2_piston_rotor_loop.wav";
+const char OMC_SIREN_KH21[] = "mod:Audio/FX/Sirens/omc_kh2_turbine_rotor_loop.wav";
+const char OMC_SIR_KH20[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_h13.e4p";
+const char OMC_SIR_KH21[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_mi2.e4p";
+const char OMC_SIR_KH22[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_h34.e4p";
+const char OMC_SIREN_KHELI0[] = "mod:Audio/FX/Sirens/omc_k_heli_air_pa_wail_1958.wav";
+const char OMC_SIREN_KHELI1[] = "mod:Audio/FX/Sirens/omc_k_heli_air_pa_yelp_1966.wav";
+const char OMC_SIR_KHELI0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_bell47.e4p";
+const char OMC_SIR_KHELI1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_bell47_la.e4p";
+const char OMC_SIR_KHELI2[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_hiller.e4p";
+const char OMC_SIR_KHELI3[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_hiller_la.e4p";
+const char OMC_SIR_KHELI4[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_s55.e4p";
+const char OMC_SIR_KHELI5[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_s55_la.e4p";
+const char OMC_SIR_KHELI6[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_bell204.e4p";
+const char OMC_SIR_KHELI7[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_bell204_la.e4p";
+const char OMC_SIREN_KMFIRE0[] = "mod:Audio/FX/Sirens/omc_k_us_mech_coaster.wav";
+const char OMC_SIREN_KMFIRE1[] = "mod:Audio/FX/Sirens/omc_k_us_mech_growl.wav";
+const char OMC_SIREN_KMFIRE2[] = "mod:Audio/FX/Sirens/omc_k_us_fire_bell.wav";
+const char OMC_SIREN_KMFIRE3[] = "mod:Audio/FX/Sirens/omc_k_us_air_horn.wav";
+const char OMC_SIREN_KMFIRE4[] = "mod:Audio/FX/Sirens/omc_u34_mech_coaster_q_coast.wav";
+const char OMC_SIREN_KMFIRE5[] = "mod:Audio/FX/Sirens/omc_u34_mech_coaster_q_burst.wav";
+const char OMC_SIREN_KMFIRE6[] = "mod:Audio/FX/Sirens/omc_u34_fire_bell_rapid.wav";
+const char OMC_SIREN_KMFIRE7[] = "mod:Audio/FX/Sirens/omc_u34_fire_bell_single.wav";
+const char OMC_SIR_KMFIRE0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_dl18_gc.e4p";
+const char OMC_SIR_KMFIRE1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_dl18_ml.e4p";
+const char OMC_SIR_KMFIRE2[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv356_ccfd.e4p";
+const char OMC_SIR_KMFIRE3[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv356_gc.e4p";
+const char OMC_SIR_KMFIRE4[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_dive68.e4p";
+const char OMC_SIR_KMFIRE5[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_dive70.e4p";
+const char OMC_SIR_KMFIRE6[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_m170_rescue.e4p";
+const char OMC_SIREN_KMPOL0[] = "mod:Audio/FX/Sirens/omc_k_us_mech_coaster.wav";
+const char OMC_SIREN_KMPOL1[] = "mod:Audio/FX/Sirens/omc_k_us_mech_growl.wav";
+const char OMC_SIREN_KMPOL2[] = "mod:Audio/FX/Sirens/omc_u34_mech_coaster_q_coast.wav";
+const char OMC_SIREN_KMPOL3[] = "mod:Audio/FX/Sirens/omc_u34_mech_coaster_q_burst.wav";
+const char OMC_SIR_KMPOL0[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t9_armored_prisoner_1960_swat.e4p";
+const char OMC_SIR_KMPOL1[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t9_armored_prisoner_1960_sheriff.e4p";
+const char OMC_SIREN_KN10[] = "mod:Audio/FX/Sirens/omc_kn1_martinshorn_de.wav";
+const char OMC_SIR_KN10[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w115_fw.e4p";
+const char OMC_SIR_KN11[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w115_hd.e4p";
+const char OMC_SIR_KN12[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w123_fw.e4p";
+const char OMC_SIR_KN13[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w123_hd.e4p";
+const char OMC_SIREN_KN20[] = "mod:Audio/FX/Sirens/omc_kn2_nef_folgetonhorn.wav";
+const char OMC_SIR_KN20[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_nef_fw.e4p";
+const char OMC_SIR_KN21[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_nef_kl.e4p";
+const char OMC_SIREN_KN30[] = "mod:Audio/FX/Sirens/omc_kn3_martinshorn_1960s.wav";
+const char OMC_SIR_KN30[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_btk_hd.e4p";
+const char OMC_SIR_KN31[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_mtw_fw.e4p";
+const char OMC_SIREN_KN40[] = "mod:Audio/FX/Sirens/omc_kn4_whelen_70s_electronic.wav";
+const char OMC_SIR_KN40[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_trauma76_city.e4p";
+const char OMC_SIR_KN41[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_trauma76_cty.e4p";
+const char OMC_SIREN_KP10[] = "mod:Audio/FX/Sirens/omc_kp1_t2_martinshorn.wav";
+const char OMC_SIR_KP10[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t2_pol_kombi.e4p";
+const char OMC_SIR_KP11[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_t2_pol_gefkw.e4p";
+const char OMC_SIREN_KP20[] = "mod:Audio/FX/Sirens/omc_kp2_soviet_03_twotone.wav";
+const char OMC_SIREN_KP21[] = "mod:Audio/FX/Sirens/omc_kp2_soviet_sgu_wail.wav";
+const char OMC_SIR_KP20[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_vaz2102_03.e4p";
+const char OMC_SIR_KP21[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_vaz2102_rural.e4p";
+const char OMC_SIREN_KR10[] = "mod:Audio/FX/Sirens/omc_kr1_us_coaster_bell_1960s.wav";
+const char OMC_SIR_KR10[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_aerial100_city.e4p";
+const char OMC_SIR_KR11[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_aerial100_cty.e4p";
+const char OMC_SIREN_KR20[] = "mod:Audio/FX/Sirens/omc_kr2_q2b_coaster.wav";
+const char OMC_SIR_KR20[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_boat_transporter.e4p";
+const char OMC_SIR_KR21[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_boat_rescue.e4p";
+const char OMC_SIREN_KS10[] = "mod:Audio/FX/Sirens/omc_ks1_mountain_martin_1960s.wav";
+const char OMC_SIREN_KS11[] = "mod:Audio/FX/Sirens/omc_ks1_ussr_twotone_1970s.wav";
+const char OMC_SIREN_KS12[] = "mod:Audio/FX/Sirens/omc_ks1_ussr_wail_1970s.wav";
+const char OMC_SIREN_KS13[] = "mod:Audio/FX/Sirens/omc_ks1_west_twotone_1958.wav";
+const char OMC_SIR_KS10[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_lr109_west.e4p";
+const char OMC_SIR_KS11[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_lr109_mtn.e4p";
+const char OMC_SIR_KS12[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_uaz452_4x4.e4p";
+const char OMC_SIREN_KS20[] = "mod:Audio/FX/Sirens/omc_ks2_as66_ussr_siren.wav";
+const char OMC_SIREN_KS21[] = "mod:Audio/FX/Sirens/omc_ks2_m43_army_siren.wav";
+const char OMC_SIREN_KS22[] = "mod:Audio/FX/Sirens/omc_ks2_m43_rescue_siren.wav";
+const char OMC_SIR_KS20[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_m43_army.e4p";
+const char OMC_SIR_KS21[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_m43_rescue.e4p";
+const char OMC_SIR_KS22[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_as66.e4p";
+const char OMC_SIREN_KU10[] = "mod:Audio/FX/Sirens/omc_ku1_de_martinshorn.wav";
+const char OMC_SIREN_KU11[] = "mod:Audio/FX/Sirens/omc_ku1_us_micu_wail.wav";
+const char OMC_SIREN_KU12[] = "mod:Audio/FX/Sirens/omc_ku1_ussr_motor_siren.wav";
+const char OMC_SIR_KU10[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_micu70.e4p";
+const char OMC_SIR_KU11[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_itw75.e4p";
+const char OMC_SIR_KU12[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_reanimobil.e4p";
+// OldMedicalCar v168 siren begin
+const char OMC68_S101_0[] = "mod:Audio/FX/Sirens/omc_109_1_wc54_6v_fender.wav";
+const char OMC68_S101_1[] = "mod:Audio/FX/Sirens/omc_109_2_wc54_crank_blast.wav";
+const char OMC68_S101_2[] = "mod:Audio/FX/Sirens/omc_109_3_wc54_siren_bell.wav";
+const char OMC68_S102_0[] = "mod:Audio/FX/Sirens/omc_162_1_wc54w_crank_undul.wav";
+const char OMC68_S102_1[] = "mod:Audio/FX/Sirens/omc_162_2_wc54w_type_e_blast.wav";
+const char OMC68_S102_2[] = "mod:Audio/FX/Sirens/omc_162_3_wc54w_siren_whistle.wav";
+const char OMC68_S103_0[] = "mod:Audio/FX/Sirens/omc_176_1_l409_fw_martin76.wav";
+const char OMC68_S103_1[] = "mod:Audio/FX/Sirens/omc_176_2_l409_fw_blast76.wav";
+const char OMC68_S103_2[] = "mod:Audio/FX/Sirens/omc_176_3_l409_canyon_martin.wav";
+const char OMC68_S104_0[] = "mod:Audio/FX/Sirens/omc_177_1_lt31_hella_martin76.wav";
+const char OMC68_S104_1[] = "mod:Audio/FX/Sirens/omc_177_2_lt31_stadt_blast76.wav";
+const char OMC68_S104_2[] = "mod:Audio/FX/Sirens/omc_177_3_lt31_wet_street76.wav";
+const char OMC68_S105_0[] = "mod:Audio/FX/Sirens/omc_178_1_f46_kompressor69.wav";
+const char OMC68_S105_1[] = "mod:Audio/FX/Sirens/omc_178_2_f46_heavy_blast69.wav";
+const char OMC68_S105_2[] = "mod:Audio/FX/Sirens/omc_178_3_f46_land_echo69.wav";
+const char OMC68_S106_0[] = "mod:Audio/FX/Sirens/omc_188_1_m170_24v_jeep52.wav";
+const char OMC68_S106_1[] = "mod:Audio/FX/Sirens/omc_188_2_m170_crank_blast.wav";
+const char OMC68_S106_2[] = "mod:Audio/FX/Sirens/omc_188_3_m170_tactical_bell.wav";
+const char OMC68_S107_0[] = "mod:Audio/FX/Sirens/omc_189_1_m170_mtn_coaster.wav";
+const char OMC68_S107_1[] = "mod:Audio/FX/Sirens/omc_189_2_m170_fire_blast.wav";
+const char OMC68_S107_2[] = "mod:Audio/FX/Sirens/omc_189_3_m170_forest_bell.wav";
+const char OMC68_S108_0[] = "mod:Audio/FX/Sirens/omc_190_1_naw7_orig_cut.wav";
+const char OMC68_S108_1[] = "mod:Audio/FX/Sirens/omc_190_2_naw7_blast_close.wav";
+const char OMC68_S108_2[] = "mod:Audio/FX/Sirens/omc_190_3_naw7_approach_cut.wav";
+const char OMC68_S109_0[] = "mod:Audio/FX/Sirens/omc_191_1_l408_rtw_martin71.wav";
+const char OMC68_S109_1[] = "mod:Audio/FX/Sirens/omc_191_2_l408_rtw_blast71.wav";
+const char OMC68_S109_2[] = "mod:Audio/FX/Sirens/omc_191_3_l408_rtw_avenue.wav";
+const char OMC68_S110_0[] = "mod:Audio/FX/Sirens/omc_192_1_uaz67_c3b_wail.wav";
+const char OMC68_S110_1[] = "mod:Audio/FX/Sirens/omc_192_2_uaz67_s40_blast.wav";
+const char OMC68_S110_2[] = "mod:Audio/FX/Sirens/omc_192_3_uaz67_double_surge.wav";
+const char OMC68_S111_0[] = "mod:Audio/FX/Sirens/omc_193_1_uaz_army_24v_wail.wav";
+const char OMC68_S111_1[] = "mod:Audio/FX/Sirens/omc_193_2_uaz_army_convoy_blast.wav";
+const char OMC68_S111_2[] = "mod:Audio/FX/Sirens/omc_193_3_uaz_army_tac_pulse.wav";
+const char OMC68_S112_0[] = "mod:Audio/FX/Sirens/omc_232_1_lr109_uk_lucas73.wav";
+const char OMC68_S112_1[] = "mod:Audio/FX/Sirens/omc_232_2_lr109_de_bosch_blast.wav";
+const char OMC68_S112_2[] = "mod:Audio/FX/Sirens/omc_232_3_lr109_gong_field2t.wav";
+const char OMC68_S113_0[] = "mod:Audio/FX/Sirens/omc_233_1_alpine_bergwacht2t.wav";
+const char OMC68_S113_1[] = "mod:Audio/FX/Sirens/omc_233_2_alpine_fiamm_blast.wav";
+const char OMC68_S113_2[] = "mod:Audio/FX/Sirens/omc_233_3_alpine_tyrol_horn.wav";
+const char OMC68_S114_0[] = "mod:Audio/FX/Sirens/omc_234_1_uaz74_s40b_wail.wav";
+const char OMC68_S114_1[] = "mod:Audio/FX/Sirens/omc_234_2_uaz74_motor_blast.wav";
+const char OMC68_S114_2[] = "mod:Audio/FX/Sirens/omc_234_3_uaz74_03_twotone.wav";
+const char OMC68_S115_0[] = "mod:Audio/FX/Sirens/omc_247_1_m43_24v_eg_wail.wav";
+const char OMC68_S115_1[] = "mod:Audio/FX/Sirens/omc_247_2_m43_full_motor_blast.wav";
+const char OMC68_S115_2[] = "mod:Audio/FX/Sirens/omc_247_3_m43_crank_whistle53.wav";
+const char OMC68_S116_0[] = "mod:Audio/FX/Sirens/omc_248_1_m43b1_cd_q1a_growl.wav";
+const char OMC68_S116_1[] = "mod:Audio/FX/Sirens/omc_248_2_m43b1_q1a_blast.wav";
+const char OMC68_S116_2[] = "mod:Audio/FX/Sirens/omc_248_3_m43b1_resc_bell.wav";
+const char OMC68_S117_0[] = "mod:Audio/FX/Sirens/omc_wg_de_martinshorn_2297_land_12s.wav";
+const char OMC68_S117_1[] = "mod:Audio/FX/Sirens/omc_wg_de_elektror_coaster_landsirene_12s.wav";
+const char OMC68_S117_2[] = "mod:Audio/FX/Sirens/omc_wg_de_bosch_starktonhorn_370_12s.wav";
+const char OMC68_S118_0[] = "mod:Audio/FX/Sirens/omc_wg_de_bosch_starktonhorn_370_12s.wav";
+const char OMC68_S118_1[] = "mod:Audio/FX/Sirens/omc_wg_de_martinshorn_2297_land_12s.wav";
+const char OMC68_S119_0[] = "mod:Audio/FX/Sirens/omc_wg_de_martinshorn_2297_land_12s.wav";
+const char OMC68_S119_1[] = "mod:Audio/FX/Sirens/omc_wg_de_drk_kompressor_tiefton_12s.wav";
+const char OMC68_S120_0[] = "mod:Audio/FX/Sirens/omc_wg_de_martinshorn_2297_stadt_12s.wav";
+const char OMC68_S120_1[] = "mod:Audio/FX/Sirens/omc_wg_de_drk_kompressor_tiefton_12s.wav";
+const char OMC68_S121_0[] = "mod:Audio/FX/Sirens/omc_wg_de_hella_folgeton_transistor_12s.wav";
+const char OMC68_S121_1[] = "mod:Audio/FX/Sirens/omc_wg_de_martinshorn_2297_stadt_12s.wav";
+const char OMC68_S122_0[] = "mod:Audio/FX/Sirens/omc_wg_de_hella_folgeton_transistor_12s.wav";
+const char OMC68_S122_1[] = "mod:Audio/FX/Sirens/omc_wg_de_martinshorn_2297_stadt_12s.wav";
+const char OMC68_S122_2[] = "mod:Audio/FX/Sirens/omc_wg_de_bosch_starktonhorn_370_12s.wav";
+const char OMC68_S130_0[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_wail.wav";
+const char OMC68_S130_1[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_yelp.wav";
+const char OMC68_S130_2[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_hilo.wav";
+const char OMC68_S130_3[] = "mod:Audio/FX/Sirens/omc_kn4_whelen_70s_electronic.wav";
+const char OMC68_S130_4[] = "mod:Audio/FX/Sirens/omc_k_us_mech_coaster.wav";
+const char OMC68_S131_0[] = "mod:Audio/FX/Sirens/omc_kd2_ussr_sgu60_electronic_1970.wav";
+const char OMC68_S131_1[] = "mod:Audio/FX/Sirens/omc_kd3_ussr_sgu60_wail.wav";
+const char OMC68_S131_2[] = "mod:Audio/FX/Sirens/omc_kp2_soviet_sgu_wail.wav";
+const char OMC68_S131_3[] = "mod:Audio/FX/Sirens/omc_kp2_soviet_03_twotone.wav";
+const char OMC68_S132_0[] = "mod:Audio/FX/Sirens/omc_k_us_mech_coaster.wav";
+const char OMC68_S132_1[] = "mod:Audio/FX/Sirens/omc_k_us_mech_growl.wav";
+const char OMC68_S132_2[] = "mod:Audio/FX/Sirens/omc_k_us_mech_small_1940.wav";
+const char OMC68_S132_3[] = "mod:Audio/FX/Sirens/omc_kr1_us_coaster_bell_1960s.wav";
+const char OMC68_S133_0[] = "mod:Audio/FX/Sirens/omc_kd1_ussr_siren_c3b.wav";
+const char OMC68_S133_1[] = "mod:Audio/FX/Sirens/omc_kd2_ussr_mech_siren_1960s.wav";
+const char OMC68_S133_2[] = "mod:Audio/FX/Sirens/omc_kd3_ussr_gas_siren_63a.wav";
+const char OMC68_S133_3[] = "mod:Audio/FX/Sirens/omc_kp2_soviet_03_twotone.wav";
+const char OMC68_S134_0[] = "mod:Audio/FX/Sirens/omc_kn1_martinshorn_de.wav";
+const char OMC68_S134_1[] = "mod:Audio/FX/Sirens/omc_kn3_martinshorn_1960s.wav";
+const char OMC68_S134_2[] = "mod:Audio/FX/Sirens/omc_kc_martinshorn_1970s.wav";
+const char OMC68_S134_3[] = "mod:Audio/FX/Sirens/omc_k_de_two_tone_country.wav";
+const char OMC68_S135_0[] = "mod:Audio/FX/Sirens/omc_k_us_mech_coaster.wav";
+const char OMC68_S135_1[] = "mod:Audio/FX/Sirens/omc_k_us_mech_growl.wav";
+const char OMC68_S135_2[] = "mod:Audio/FX/Sirens/omc_kr1_us_coaster_bell_1960s.wav";
+const char OMC68_S135_3[] = "mod:Audio/FX/Sirens/omc_k_us_electronic_wail.wav";
+const char OMC68_S136_0[] = "mod:Audio/FX/Sirens/omc_k_heli_air_pa_wail_1958.wav";
+const char OMC68_S136_1[] = "mod:Audio/FX/Sirens/omc_k_heli_air_pa_yelp_1966.wav";
+const char OMC68_S137_0[] = "mod:Audio/FX/Sirens/omc_k_us_mech_coaster.wav";
+const char OMC68_S137_1[] = "mod:Audio/FX/Sirens/omc_k_us_mech_growl.wav";
+const char OMC68_S137_2[] = "mod:Audio/FX/Sirens/omc_k_us_fire_bell.wav";
+const char OMC68_S137_3[] = "mod:Audio/FX/Sirens/omc_k_us_air_horn.wav";
+const char OMC68_S137_4[] = "mod:Audio/FX/Sirens/omc_kr1_us_coaster_bell_1960s.wav";
+const char OMC68_S138_0[] = "mod:Audio/FX/Sirens/omc_k_de_two_tone_fire.wav";
+const char OMC68_S138_1[] = "mod:Audio/FX/Sirens/omc_kn1_martinshorn_de.wav";
+const char OMC68_S138_2[] = "mod:Audio/FX/Sirens/omc_kn3_martinshorn_1960s.wav";
+// OldMedicalCar v168 siren end
+// OldMedicalCar siren end
+
+object VcmdSiren : CommandScript
+{
+	VcmdSiren()
+	{
+		SetIcon("sirenson");
+		SetCursor("sirens");
+		SetRestrictions(RESTRICT_SELFEXECUTE);
+		SetPossibleCallers(ACTOR_VEHICLE);
+ 		SetGroupID(DummyGroup);
+ 		SetGroupLeader(true);
+	}
+
+	bool CheckPossible(GameObject *Caller)
+	{
+		if (!Caller->IsValid())
+			return false;
+		if (Caller->HasCommand(DUMMY_HASSIREN))		SetIcon("sirensoff");
+		else
+		{
+			if (Input::LShiftPressed() || Input::RShiftPressed())	SetIcon("PAsystem");
+			else	SetIcon("sirenson");
+		}
+		if (!Caller->IsBlueLightEnabled() && Caller->HasCommand(DUMMY_HASSIREN))
+			Game::ExecuteCommand("DummyDisableSiren", Caller, Caller);
+		return true;
+	}
+
+	bool CheckTarget(GameObject *Caller, Actor *Target, int childID)
+	{
+		if (!Target->IsValid() || Target->GetID() != Caller->GetID())
+			return false;
+		return true;
+	}
+
+	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		Vehicle v(Caller);
+		if (v.IsSelected() && (Input::LShiftPressed() || Input::RShiftPressed()) && Target->GetID() == v.GetID())	//play PA sounds
+		{
+			if(v.GetNumPassengers() == 0 && v.GetFreePassengers() > 0)
+			{
+				Mission::PlayHint("At least one person must be inside the vehicle to use the loudspeaker!");
+				return;
+			}
+
+			int maleCounter, femaleCounter;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/03 LA Police/motorcycle_lapd.e4p") == 0 ||
+			StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/03 LA Police/motorcycle_lapd2.e4p") == 0 ||
+			StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/03 LA Police/motorcycle_lapd3.e4p") == 0)
+				maleCounter = 1;
+			else
+			{
+				PersonList passengers = v.GetPassengers();
+				for(int p=0; p<passengers.GetNumPersons(); p++)
+				{
+					if(passengers.GetPerson(p)->GetGender() == GENDER_MALE)
+						maleCounter++;
+					else if(passengers.GetPerson(p)->GetGender() == GENDER_FEMALE)
+						femaleCounter++;
+				}
+			}
+
+			if (maleCounter > femaleCounter)		Audio::PlaySample3D("mod:Audio/Fx/voices/evacuate_m.wav", v.GetPosition(), false);
+			else									Audio::PlaySample3D("mod:Audio/Fx/voices/evacuate_f.wav", v.GetPosition(), false);
+
+			GameObjectList nearPersons = v.GetObjectsInRange(1200.f, ACTOR_PERSON);
+			for(int c=0; c<nearPersons.GetNumObjects(); c++)
+			{
+				Person evacPer = (Person*)nearPersons.GetObject(c);
+				if(evacPer.HasObjectPath(NULL) && evacPer.IsForwardOnPath())
+				{
+					if(evacPer.GetRole() == ROLE_CIVILIAN && evacPer.GetUserData() != 911 && evacPer.GetBehaviour() != BEHAVIOUR_CIVILIAN_GAZER)
+					{
+						Path currentPath = evacPer.GetObjectPath();
+						float pathSpeed = evacPer.GetCurrentPathSpeed();
+
+						evacPer.PushActionUsePath(ACTION_NEWLIST, &currentPath, false, pathSpeed, false);
+						evacPer.SetBehaviour(BEHAVIOUR_CIVILIAN_NORMAL);
+					}
+				}
+				else if (evacPer.GetBehaviour() == BEHAVIOUR_CIVILIAN_PANIC)
+				{
+					if (evacPer.GetEnteredHouseID() != -1 && !evacPer.IsInHouseWithGroundEntrance())	return;
+					evacPer.SetBehaviour(BEHAVIOUR_CIVILIAN_NORMAL);
+					evacPer.PushActionWait(ACTION_NEWLIST, 0.1f);
+					evacPer.PushActionMove(ACTION_APPEND, v.GetPosition());
+				}
+			}
+			return;
+		}
+		if (!v.HasCommand(DUMMY_HASSIREN))
+		{
+			if (!v.IsBlueLightEnabled())		Game::ExecuteCommand("VcmdFlashingLights", &v, &v);
+			if (v.HasCommand("DummyCode2"))		v.RemoveCommand("DummyCode2");
+
+			int soundID;
+			Vector CarPos = v.GetPosition();
+			// OldMedicalCar siren begin
+			int omcSirG = 0;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_US0) == 0) omcSirG = 1;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_US1) == 0) omcSirG = 1;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_US2) == 0) omcSirG = 1;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_US3) == 0) omcSirG = 1;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_US4) == 0) omcSirG = 1;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_US5) == 0) omcSirG = 1;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_RU0) == 0) omcSirG = 2;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_RU1) == 0) omcSirG = 2;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_C400) == 0) omcSirG = 3;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_C401) == 0) omcSirG = 3;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_C402) == 0) omcSirG = 3;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_C403) == 0) omcSirG = 3;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_C404) == 0) omcSirG = 3;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_C405) == 0) omcSirG = 3;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_ARMY0) == 0) omcSirG = 4;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_ARMY1) == 0) omcSirG = 4;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_YU0) == 0) omcSirG = 5;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_vaz2102_yu.e4p") == 0) omcSirG = 5; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_YU1) == 0) omcSirG = 5;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_DE0) == 0) omcSirG = 6;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_DE1) == 0) omcSirG = 6;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_DE2) == 0) omcSirG = 6;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_DE3) == 0) omcSirG = 6;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S600) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S601) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S602) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S603) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S604) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S605) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S606) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S607) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S608) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S609) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6010) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6011) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6012) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6013) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6014) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6015) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6016) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6017) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6018) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6019) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6020) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6021) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6022) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6023) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6024) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6025) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6026) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6027) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6028) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6029) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6030) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6031) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6032) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6033) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6034) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6035) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6036) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6037) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6038) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6039) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6040) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6041) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6042) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6043) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6044) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6045) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6046) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6047) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6048) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6049) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6050) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6051) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6052) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6053) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6054) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6055) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6056) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_S6057) == 0) omcSirG = 7;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_K400) == 0) omcSirG = 8;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_K401) == 0) omcSirG = 8;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_K402) == 0) omcSirG = 8;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_K403) == 0) omcSirG = 8;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KC0) == 0) omcSirG = 9;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KC1) == 0) omcSirG = 9;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_unimog404_rtw.e4p") == 0) omcSirG = 9; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KD10) == 0) omcSirG = 10;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KD11) == 0) omcSirG = 10;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KD20) == 0) omcSirG = 11;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KD21) == 0) omcSirG = 11;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KD30) == 0) omcSirG = 12;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KD31) == 0) omcSirG = 12;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KDE0) == 0) omcSirG = 13;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KDE1) == 0) omcSirG = 13;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KDE2) == 0) omcSirG = 13;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KEL0) == 0) omcSirG = 14;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KEL1) == 0) omcSirG = 14;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KELAMB0) == 0) omcSirG = 15;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KELAMB1) == 0) omcSirG = 15;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KELAMB2) == 0) omcSirG = 15;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KELAMB3) == 0) omcSirG = 15;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KELAMB4) == 0) omcSirG = 15;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KEU0) == 0) omcSirG = 16;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KEU1) == 0) omcSirG = 16;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KH20) == 0) omcSirG = 17;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KH21) == 0) omcSirG = 17;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KH22) == 0) omcSirG = 17;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KHELI0) == 0) omcSirG = 18;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KHELI1) == 0) omcSirG = 18;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KHELI2) == 0) omcSirG = 18;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KHELI3) == 0) omcSirG = 18;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KHELI4) == 0) omcSirG = 18;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KHELI5) == 0) omcSirG = 18;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KHELI6) == 0) omcSirG = 18;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KHELI7) == 0) omcSirG = 18;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KMFIRE0) == 0) omcSirG = 19;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KMFIRE1) == 0) omcSirG = 19;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KMFIRE2) == 0) omcSirG = 19;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KMFIRE3) == 0) omcSirG = 19;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KMFIRE4) == 0) omcSirG = 19;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KMFIRE5) == 0) omcSirG = 19;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KMFIRE6) == 0) omcSirG = 19;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KMPOL0) == 0) omcSirG = 20;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KMPOL1) == 0) omcSirG = 20;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN10) == 0) omcSirG = 21;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN11) == 0) omcSirG = 21;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN12) == 0) omcSirG = 21;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN13) == 0) omcSirG = 21;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN20) == 0) omcSirG = 22;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN21) == 0) omcSirG = 22;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN30) == 0) omcSirG = 23;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN31) == 0) omcSirG = 23;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN40) == 0) omcSirG = 24;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_trauma76_hospital.e4p") == 0) omcSirG = 24; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_trauma76_private.e4p") == 0) omcSirG = 24; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_trauma76_fd.e4p") == 0) omcSirG = 24; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KN41) == 0) omcSirG = 24;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_trauma76_county_sheriff_rescue.e4p") == 0) omcSirG = 24; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KP10) == 0) omcSirG = 25;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KP11) == 0) omcSirG = 25;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KP20) == 0) omcSirG = 26;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_ktw_yu.e4p") == 0) omcSirG = 26; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KP21) == 0) omcSirG = 26;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_housecall_yu.e4p") == 0) omcSirG = 26; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_housecall_plain.e4p") == 0) omcSirG = 26; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_housecall_crb.e4p") == 0) omcSirG = 26; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_ktw_sanitarny.e4p") == 0) omcSirG = 26; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KR10) == 0) omcSirG = 27;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KR11) == 0) omcSirG = 27;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KR20) == 0) omcSirG = 28;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_boat_transporter_empty.e4p") == 0) omcSirG = 28; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KR21) == 0) omcSirG = 28;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KS10) == 0) omcSirG = 29;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KS11) == 0) omcSirG = 29;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KS12) == 0) omcSirG = 29;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KS20) == 0) omcSirG = 30;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KS21) == 0) omcSirG = 30;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KS22) == 0) omcSirG = 30;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KU10) == 0) omcSirG = 31;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KU11) == 0) omcSirG = 31;
+			if (StrCompare(v.GetPrototypeFileName(), OMC_SIR_KU12) == 0) omcSirG = 31;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_raf_reanimobil.e4p") == 0) omcSirG = 31; // v167siren
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/g67_raf977_provincial.e4p") == 0) omcSirG = 31; // v167siren
+			// OldMedicalCar v168 siren begin
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_wc54.e4p") == 0) omcSirG = 101;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_wc54_winter.e4p") == 0) omcSirG = 102;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw_l409.e4p") == 0) omcSirG = 103;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw_vwlt.e4p") == 0) omcSirG = 104;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw_hanomag.e4p") == 0) omcSirG = 105;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_m170_army.e4p") == 0) omcSirG = 106;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_m170_rescue.e4p") == 0) omcSirG = 107;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw7_t2.e4p") == 0) omcSirG = 108;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_rtw_t2.e4p") == 0) omcSirG = 109;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_uaz452_03.e4p") == 0) omcSirG = 110;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_uaz452_army.e4p") == 0) omcSirG = 111;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_lr109_west.e4p") == 0) omcSirG = 112;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_lr109_mtn.e4p") == 0) omcSirG = 113;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_uaz452_4x4.e4p") == 0) omcSirG = 114;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_m43_army.e4p") == 0) omcSirG = 115;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_m43_rescue.e4p") == 0) omcSirG = 116;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_unimog404_rtw.e4p") == 0) omcSirG = 117;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_opel_blitz_rtw.e4p") == 0) omcSirG = 118;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_ford_transit_rtw.e4p") == 0) omcSirG = 119;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_l408_rtw.e4p") == 0) omcSirG = 120;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_vwlt31_rtw.e4p") == 0) omcSirG = 121;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_bremer_208_rtw.e4p") == 0) omcSirG = 122;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_lafd.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_harbor.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz2403_1977.e4p") == 0) omcSirG = 131;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_ht41.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_lada1300.e4p") == 0) omcSirG = 133;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_lafd_pt.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_vwt1.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_vwt1_pt.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_1959.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_carryall_1964.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_patrol_combo_1962.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_p13_rural.e4p") == 0) omcSirG = 133;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_lafd_ra_dodge.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_lafd_ra_chevy.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_sd46_ambulance.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_med_2cv.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_med_moke.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_als_box74.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_als_type2_74.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_als_wagon72.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_w300_rescue.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_w115_fw.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_w115_hd.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_w123_fw.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_w123_hd.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_nef_fw.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_nef_kl.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_btk_hd.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_trauma76_city.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_trauma76_cty.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v226.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v227.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v228.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v229.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v230.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v231.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_micu70.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_itw75.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_h13.e4p") == 0) omcSirG = 136;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_mi2.e4p") == 0) omcSirG = 136;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_h34.e4p") == 0) omcSirG = 136;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_vaz2102_03.e4p") == 0) omcSirG = 133;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_vaz2102_rural.e4p") == 0) omcSirG = 133;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_as66.e4p") == 0) omcSirG = 133;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_fire.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_fire50.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_light50.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_engine_open_1958.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_engine_closed_1965.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_county_1962.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_engine_conv_1952.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_rescue_squad_1960.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_light_air_1963.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_heavy_utility_1967.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_quad_1960.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_brush_patrol_1962.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_rescue_pumper_1964.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_p12_fire_brigade.e4p") == 0) omcSirG = 138;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_sd46_fire.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_dl18_gc.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_dl18_ml.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv356_ccfd.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv356_gc.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_dive68.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_dive70.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_zil130_city.e4p") == 0) omcSirG = 131;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_zil130_vol.e4p") == 0) omcSirG = 131;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_mtw_fw.e4p") == 0) omcSirG = 138;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v208.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v209.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v210.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v211.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v212.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v213.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v214.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v215.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v216.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v217.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v218.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v219.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v220.e4p") == 0) omcSirG = 138;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_aerial100_city.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_aerial100_cty.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_boat_transporter.e4p") == 0) omcSirG = 137;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_city_bw_1958.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_highway_1956.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_sheriff_1962.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_unmarked_1964.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_twin_1966.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_paddy_wagon_1956.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_prisoner_van_1964_sheriff.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_personnel_bus_1962.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_riot_truck_1967_swat.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_armored_car_1963_swat.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_emergency_truck_1965.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t7_command_post_1962.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_paddy_wagon_1956.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_prisoner_van_1964_sheriff.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_personnel_bus_1962.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_riot_truck_1967_swat.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_armored_car_1963_swat.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_emergency_truck_1965.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t8_command_post_1962.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv56_city.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv62_sheriff.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_conv_cn_traffic.e4p") == 0) omcSirG = 131;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_fbi52_unmarked.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_fbi59_unmarked.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_fbi64_unmarked.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t9_armored_prisoner_1960_swat.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t9_armored_prisoner_1960_sheriff.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_pursuit69.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_pursuit71.e4p") == 0) omcSirG = 130;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_bell47.e4p") == 0) omcSirG = 136;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_hiller.e4p") == 0) omcSirG = 136;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_s55.e4p") == 0) omcSirG = 136;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_heli_bell204.e4p") == 0) omcSirG = 136;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz21_mil.e4p") == 0) omcSirG = 133;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz21_gai.e4p") == 0) omcSirG = 131;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v221.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v222.e4p") == 0) omcSirG = 132;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v223.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v224.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_v225.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t2_pol_kombi.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_t2_pol_gefkw.e4p") == 0) omcSirG = 131;
+			if (omcSirG == 101)
+			{
+				System::Log("OldMedicalCar siren v168 101");
+				int omcPick101 = Math::rand() % 3;
+				if (omcPick101 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S101_0, CarPos, true);
+				else if (omcPick101 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S101_1, CarPos, true);
+				else if (omcPick101 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S101_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 102)
+			{
+				System::Log("OldMedicalCar siren v168 102");
+				int omcPick102 = Math::rand() % 3;
+				if (omcPick102 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S102_0, CarPos, true);
+				else if (omcPick102 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S102_1, CarPos, true);
+				else if (omcPick102 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S102_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 103)
+			{
+				System::Log("OldMedicalCar siren v168 103");
+				int omcPick103 = Math::rand() % 3;
+				if (omcPick103 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S103_0, CarPos, true);
+				else if (omcPick103 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S103_1, CarPos, true);
+				else if (omcPick103 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S103_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 104)
+			{
+				System::Log("OldMedicalCar siren v168 104");
+				int omcPick104 = Math::rand() % 3;
+				if (omcPick104 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S104_0, CarPos, true);
+				else if (omcPick104 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S104_1, CarPos, true);
+				else if (omcPick104 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S104_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 105)
+			{
+				System::Log("OldMedicalCar siren v168 105");
+				int omcPick105 = Math::rand() % 3;
+				if (omcPick105 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S105_0, CarPos, true);
+				else if (omcPick105 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S105_1, CarPos, true);
+				else if (omcPick105 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S105_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 106)
+			{
+				System::Log("OldMedicalCar siren v168 106");
+				int omcPick106 = Math::rand() % 3;
+				if (omcPick106 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S106_0, CarPos, true);
+				else if (omcPick106 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S106_1, CarPos, true);
+				else if (omcPick106 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S106_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 107)
+			{
+				System::Log("OldMedicalCar siren v168 107");
+				int omcPick107 = Math::rand() % 3;
+				if (omcPick107 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S107_0, CarPos, true);
+				else if (omcPick107 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S107_1, CarPos, true);
+				else if (omcPick107 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S107_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 108)
+			{
+				System::Log("OldMedicalCar siren v168 108");
+				int omcPick108 = Math::rand() % 3;
+				if (omcPick108 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S108_0, CarPos, true);
+				else if (omcPick108 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S108_1, CarPos, true);
+				else if (omcPick108 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S108_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 109)
+			{
+				System::Log("OldMedicalCar siren v168 109");
+				int omcPick109 = Math::rand() % 3;
+				if (omcPick109 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S109_0, CarPos, true);
+				else if (omcPick109 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S109_1, CarPos, true);
+				else if (omcPick109 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S109_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 110)
+			{
+				System::Log("OldMedicalCar siren v168 110");
+				int omcPick110 = Math::rand() % 3;
+				if (omcPick110 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S110_0, CarPos, true);
+				else if (omcPick110 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S110_1, CarPos, true);
+				else if (omcPick110 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S110_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 111)
+			{
+				System::Log("OldMedicalCar siren v168 111");
+				int omcPick111 = Math::rand() % 3;
+				if (omcPick111 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S111_0, CarPos, true);
+				else if (omcPick111 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S111_1, CarPos, true);
+				else if (omcPick111 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S111_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 112)
+			{
+				System::Log("OldMedicalCar siren v168 112");
+				int omcPick112 = Math::rand() % 3;
+				if (omcPick112 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S112_0, CarPos, true);
+				else if (omcPick112 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S112_1, CarPos, true);
+				else if (omcPick112 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S112_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 113)
+			{
+				System::Log("OldMedicalCar siren v168 113");
+				int omcPick113 = Math::rand() % 3;
+				if (omcPick113 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S113_0, CarPos, true);
+				else if (omcPick113 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S113_1, CarPos, true);
+				else if (omcPick113 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S113_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 114)
+			{
+				System::Log("OldMedicalCar siren v168 114");
+				int omcPick114 = Math::rand() % 3;
+				if (omcPick114 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S114_0, CarPos, true);
+				else if (omcPick114 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S114_1, CarPos, true);
+				else if (omcPick114 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S114_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 115)
+			{
+				System::Log("OldMedicalCar siren v168 115");
+				int omcPick115 = Math::rand() % 3;
+				if (omcPick115 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S115_0, CarPos, true);
+				else if (omcPick115 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S115_1, CarPos, true);
+				else if (omcPick115 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S115_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 116)
+			{
+				System::Log("OldMedicalCar siren v168 116");
+				int omcPick116 = Math::rand() % 3;
+				if (omcPick116 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S116_0, CarPos, true);
+				else if (omcPick116 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S116_1, CarPos, true);
+				else if (omcPick116 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S116_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 117)
+			{
+				System::Log("OldMedicalCar siren v168 117");
+				int omcPick117 = Math::rand() % 3;
+				if (omcPick117 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S117_0, CarPos, true);
+				else if (omcPick117 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S117_1, CarPos, true);
+				else if (omcPick117 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S117_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 118)
+			{
+				System::Log("OldMedicalCar siren v168 118");
+				int omcPick118 = Math::rand() % 2;
+				if (omcPick118 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S118_0, CarPos, true);
+				else if (omcPick118 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S118_1, CarPos, true);
+			}
+			else
+			if (omcSirG == 119)
+			{
+				System::Log("OldMedicalCar siren v168 119");
+				int omcPick119 = Math::rand() % 2;
+				if (omcPick119 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S119_0, CarPos, true);
+				else if (omcPick119 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S119_1, CarPos, true);
+			}
+			else
+			if (omcSirG == 120)
+			{
+				System::Log("OldMedicalCar siren v168 120");
+				int omcPick120 = Math::rand() % 2;
+				if (omcPick120 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S120_0, CarPos, true);
+				else if (omcPick120 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S120_1, CarPos, true);
+			}
+			else
+			if (omcSirG == 121)
+			{
+				System::Log("OldMedicalCar siren v168 121");
+				int omcPick121 = Math::rand() % 2;
+				if (omcPick121 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S121_0, CarPos, true);
+				else if (omcPick121 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S121_1, CarPos, true);
+			}
+			else
+			if (omcSirG == 122)
+			{
+				System::Log("OldMedicalCar siren v168 122");
+				int omcPick122 = Math::rand() % 3;
+				if (omcPick122 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S122_0, CarPos, true);
+				else if (omcPick122 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S122_1, CarPos, true);
+				else if (omcPick122 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S122_2, CarPos, true);
+			}
+			else
+			if (omcSirG == 130)
+			{
+				System::Log("OldMedicalCar siren v168 130");
+				int omcPick130 = Math::rand() % 5;
+				if (omcPick130 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S130_0, CarPos, true);
+				else if (omcPick130 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S130_1, CarPos, true);
+				else if (omcPick130 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S130_2, CarPos, true);
+				else if (omcPick130 == 3)
+					soundID = Audio::PlaySample3D(OMC68_S130_3, CarPos, true);
+				else if (omcPick130 == 4)
+					soundID = Audio::PlaySample3D(OMC68_S130_4, CarPos, true);
+			}
+			else
+			if (omcSirG == 131)
+			{
+				System::Log("OldMedicalCar siren v168 131");
+				int omcPick131 = Math::rand() % 4;
+				if (omcPick131 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S131_0, CarPos, true);
+				else if (omcPick131 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S131_1, CarPos, true);
+				else if (omcPick131 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S131_2, CarPos, true);
+				else if (omcPick131 == 3)
+					soundID = Audio::PlaySample3D(OMC68_S131_3, CarPos, true);
+			}
+			else
+			if (omcSirG == 132)
+			{
+				System::Log("OldMedicalCar siren v168 132");
+				int omcPick132 = Math::rand() % 4;
+				if (omcPick132 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S132_0, CarPos, true);
+				else if (omcPick132 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S132_1, CarPos, true);
+				else if (omcPick132 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S132_2, CarPos, true);
+				else if (omcPick132 == 3)
+					soundID = Audio::PlaySample3D(OMC68_S132_3, CarPos, true);
+			}
+			else
+			if (omcSirG == 133)
+			{
+				System::Log("OldMedicalCar siren v168 133");
+				int omcPick133 = Math::rand() % 4;
+				if (omcPick133 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S133_0, CarPos, true);
+				else if (omcPick133 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S133_1, CarPos, true);
+				else if (omcPick133 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S133_2, CarPos, true);
+				else if (omcPick133 == 3)
+					soundID = Audio::PlaySample3D(OMC68_S133_3, CarPos, true);
+			}
+			else
+			if (omcSirG == 134)
+			{
+				System::Log("OldMedicalCar siren v168 134");
+				int omcPick134 = Math::rand() % 4;
+				if (omcPick134 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S134_0, CarPos, true);
+				else if (omcPick134 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S134_1, CarPos, true);
+				else if (omcPick134 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S134_2, CarPos, true);
+				else if (omcPick134 == 3)
+					soundID = Audio::PlaySample3D(OMC68_S134_3, CarPos, true);
+			}
+			else
+			if (omcSirG == 135)
+			{
+				System::Log("OldMedicalCar siren v168 135");
+				int omcPick135 = Math::rand() % 4;
+				if (omcPick135 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S135_0, CarPos, true);
+				else if (omcPick135 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S135_1, CarPos, true);
+				else if (omcPick135 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S135_2, CarPos, true);
+				else if (omcPick135 == 3)
+					soundID = Audio::PlaySample3D(OMC68_S135_3, CarPos, true);
+			}
+			else
+			if (omcSirG == 136)
+			{
+				System::Log("OldMedicalCar siren v168 136");
+				int omcPick136 = Math::rand() % 2;
+				if (omcPick136 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S136_0, CarPos, true);
+				else if (omcPick136 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S136_1, CarPos, true);
+			}
+			else
+			if (omcSirG == 137)
+			{
+				System::Log("OldMedicalCar siren v168 137");
+				int omcPick137 = Math::rand() % 5;
+				if (omcPick137 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S137_0, CarPos, true);
+				else if (omcPick137 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S137_1, CarPos, true);
+				else if (omcPick137 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S137_2, CarPos, true);
+				else if (omcPick137 == 3)
+					soundID = Audio::PlaySample3D(OMC68_S137_3, CarPos, true);
+				else if (omcPick137 == 4)
+					soundID = Audio::PlaySample3D(OMC68_S137_4, CarPos, true);
+			}
+			else
+			if (omcSirG == 138)
+			{
+				System::Log("OldMedicalCar siren v168 138");
+				int omcPick138 = Math::rand() % 3;
+				if (omcPick138 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S138_0, CarPos, true);
+				else if (omcPick138 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S138_1, CarPos, true);
+				else if (omcPick138 == 2)
+					soundID = Audio::PlaySample3D(OMC68_S138_2, CarPos, true);
+			}
+			else
+			// OldMedicalCar v168 siren end
+			if (omcSirG == 1)
+			{
+				System::Log("OldMedicalCar siren US");
+				int omcPickUS = Math::rand() % 7;
+				if (omcPickUS == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_US0, CarPos, true);
+				else if (omcPickUS == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_US1, CarPos, true);
+				else if (omcPickUS == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_US2, CarPos, true);
+				else if (omcPickUS == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_US3, CarPos, true);
+				else if (omcPickUS == 4)
+					soundID = Audio::PlaySample3D(OMC_SIREN_US4, CarPos, true);
+				else if (omcPickUS == 5)
+					soundID = Audio::PlaySample3D(OMC_SIREN_US5, CarPos, true);
+				else if (omcPickUS == 6)
+					soundID = Audio::PlaySample3D(OMC_SIREN_US6, CarPos, true);
+			}
+			else if (omcSirG == 2)
+			{
+				System::Log("OldMedicalCar siren RU");
+				int omcPickRU = Math::rand() % 3;
+				if (omcPickRU == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_RU0, CarPos, true);
+				else if (omcPickRU == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_RU1, CarPos, true);
+				else if (omcPickRU == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_RU2, CarPos, true);
+			}
+			else if (omcSirG == 3)
+			{
+				System::Log("OldMedicalCar siren C40");
+				int omcPickC40 = Math::rand() % 5;
+				if (omcPickC40 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_C400, CarPos, true);
+				else if (omcPickC40 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_C401, CarPos, true);
+				else if (omcPickC40 == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_C402, CarPos, true);
+				else if (omcPickC40 == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_C403, CarPos, true);
+				else if (omcPickC40 == 4)
+					soundID = Audio::PlaySample3D(OMC_SIREN_C404, CarPos, true);
+			}
+			else if (omcSirG == 4)
+			{
+				System::Log("OldMedicalCar siren ARMY");
+				int omcPickARMY = Math::rand() % 2;
+				if (omcPickARMY == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_ARMY0, CarPos, true);
+				else if (omcPickARMY == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_ARMY1, CarPos, true);
+			}
+			else if (omcSirG == 5)
+			{
+				System::Log("OldMedicalCar siren YU");
+				int omcPickYU = Math::rand() % 2;
+				if (omcPickYU == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_YU0, CarPos, true);
+				else if (omcPickYU == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_YU1, CarPos, true);
+			}
+			else if (omcSirG == 6)
+			{
+				System::Log("OldMedicalCar siren DE");
+				int omcPickDE = Math::rand() % 4;
+				if (omcPickDE == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_DE0, CarPos, true);
+				else if (omcPickDE == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_DE1, CarPos, true);
+				else if (omcPickDE == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_DE2, CarPos, true);
+				else if (omcPickDE == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_DE3, CarPos, true);
+			}
+			else if (omcSirG == 7)
+			{
+				System::Log("OldMedicalCar siren S60");
+				int omcPickS60 = Math::rand() % 21;
+				if (omcPickS60 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S600, CarPos, true);
+				else if (omcPickS60 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S601, CarPos, true);
+				else if (omcPickS60 == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S602, CarPos, true);
+				else if (omcPickS60 == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S603, CarPos, true);
+				else if (omcPickS60 == 4)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S604, CarPos, true);
+				else if (omcPickS60 == 5)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S605, CarPos, true);
+				else if (omcPickS60 == 6)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S606, CarPos, true);
+				else if (omcPickS60 == 7)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S607, CarPos, true);
+				else if (omcPickS60 == 8)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S608, CarPos, true);
+				else if (omcPickS60 == 9)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S609, CarPos, true);
+				else if (omcPickS60 == 10)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6010, CarPos, true);
+				else if (omcPickS60 == 11)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6011, CarPos, true);
+				else if (omcPickS60 == 12)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6012, CarPos, true);
+				else if (omcPickS60 == 13)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6013, CarPos, true);
+				else if (omcPickS60 == 14)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6014, CarPos, true);
+				else if (omcPickS60 == 15)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6015, CarPos, true);
+				else if (omcPickS60 == 16)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6016, CarPos, true);
+				else if (omcPickS60 == 17)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6017, CarPos, true);
+				else if (omcPickS60 == 18)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6018, CarPos, true);
+				else if (omcPickS60 == 19)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6019, CarPos, true);
+				else if (omcPickS60 == 20)
+					soundID = Audio::PlaySample3D(OMC_SIREN_S6020, CarPos, true);
+			}
+			else if (omcSirG == 8)
+			{
+				System::Log("OldMedicalCar siren K40");
+				int omcPickK40 = Math::rand() % 6;
+				if (omcPickK40 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_K400, CarPos, true);
+				else if (omcPickK40 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_K401, CarPos, true);
+				else if (omcPickK40 == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_K402, CarPos, true);
+				else if (omcPickK40 == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_K403, CarPos, true);
+				else if (omcPickK40 == 4)
+					soundID = Audio::PlaySample3D(OMC_SIREN_K404, CarPos, true);
+				else if (omcPickK40 == 5)
+					soundID = Audio::PlaySample3D(OMC_SIREN_K405, CarPos, true);
+			}
+			else if (omcSirG == 9)
+			{
+				System::Log("OldMedicalCar siren KC");
+				int omcPickKC = Math::rand() % 1;
+				if (omcPickKC == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KC0, CarPos, true);
+			}
+			else if (omcSirG == 10)
+			{
+				System::Log("OldMedicalCar siren KD1");
+				int omcPickKD1 = Math::rand() % 1;
+				if (omcPickKD1 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KD10, CarPos, true);
+			}
+			else if (omcSirG == 11)
+			{
+				System::Log("OldMedicalCar siren KD2");
+				int omcPickKD2 = Math::rand() % 2;
+				if (omcPickKD2 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KD20, CarPos, true);
+				else if (omcPickKD2 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KD21, CarPos, true);
+			}
+			else if (omcSirG == 12)
+			{
+				System::Log("OldMedicalCar siren KD3");
+				int omcPickKD3 = Math::rand() % 2;
+				if (omcPickKD3 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KD30, CarPos, true);
+				else if (omcPickKD3 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KD31, CarPos, true);
+			}
+			else if (omcSirG == 13)
+			{
+				System::Log("OldMedicalCar siren KDE");
+				int omcPickKDE = Math::rand() % 4;
+				if (omcPickKDE == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KDE0, CarPos, true);
+				else if (omcPickKDE == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KDE1, CarPos, true);
+				else if (omcPickKDE == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KDE2, CarPos, true);
+				else if (omcPickKDE == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KDE3, CarPos, true);
+			}
+			else if (omcSirG == 14)
+			{
+				System::Log("OldMedicalCar siren KEL");
+				int omcPickKEL = Math::rand() % 6;
+				if (omcPickKEL == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEL0, CarPos, true);
+				else if (omcPickKEL == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEL1, CarPos, true);
+				else if (omcPickKEL == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEL2, CarPos, true);
+				else if (omcPickKEL == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEL3, CarPos, true);
+				else if (omcPickKEL == 4)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEL4, CarPos, true);
+				else if (omcPickKEL == 5)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEL5, CarPos, true);
+			}
+			else if (omcSirG == 15)
+			{
+				System::Log("OldMedicalCar siren KELAMB");
+				int omcPickKELAMB = Math::rand() % 7;
+				if (omcPickKELAMB == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KELAMB0, CarPos, true);
+				else if (omcPickKELAMB == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KELAMB1, CarPos, true);
+				else if (omcPickKELAMB == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KELAMB2, CarPos, true);
+				else if (omcPickKELAMB == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KELAMB3, CarPos, true);
+				else if (omcPickKELAMB == 4)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KELAMB4, CarPos, true);
+				else if (omcPickKELAMB == 5)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KELAMB5, CarPos, true);
+				else if (omcPickKELAMB == 6)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KELAMB6, CarPos, true);
+			}
+			else if (omcSirG == 16)
+			{
+				System::Log("OldMedicalCar siren KEU");
+				int omcPickKEU = Math::rand() % 6;
+				if (omcPickKEU == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEU0, CarPos, true);
+				else if (omcPickKEU == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEU1, CarPos, true);
+				else if (omcPickKEU == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEU2, CarPos, true);
+				else if (omcPickKEU == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEU3, CarPos, true);
+				else if (omcPickKEU == 4)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEU4, CarPos, true);
+				else if (omcPickKEU == 5)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KEU5, CarPos, true);
+			}
+			else if (omcSirG == 17)
+			{
+				System::Log("OldMedicalCar siren KH2");
+				int omcPickKH2 = Math::rand() % 2;
+				if (omcPickKH2 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KH20, CarPos, true);
+				else if (omcPickKH2 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KH21, CarPos, true);
+			}
+			else if (omcSirG == 18)
+			{
+				System::Log("OldMedicalCar siren KHELI");
+				int omcPickKHELI = Math::rand() % 2;
+				if (omcPickKHELI == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KHELI0, CarPos, true);
+				else if (omcPickKHELI == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KHELI1, CarPos, true);
+			}
+			else if (omcSirG == 19)
+			{
+				System::Log("OldMedicalCar siren KMFIRE");
+				int omcPickKMFIRE = Math::rand() % 8;
+				if (omcPickKMFIRE == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMFIRE0, CarPos, true);
+				else if (omcPickKMFIRE == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMFIRE1, CarPos, true);
+				else if (omcPickKMFIRE == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMFIRE2, CarPos, true);
+				else if (omcPickKMFIRE == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMFIRE3, CarPos, true);
+				else if (omcPickKMFIRE == 4)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMFIRE4, CarPos, true);
+				else if (omcPickKMFIRE == 5)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMFIRE5, CarPos, true);
+				else if (omcPickKMFIRE == 6)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMFIRE6, CarPos, true);
+				else if (omcPickKMFIRE == 7)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMFIRE7, CarPos, true);
+			}
+			else if (omcSirG == 20)
+			{
+				System::Log("OldMedicalCar siren KMPOL");
+				int omcPickKMPOL = Math::rand() % 4;
+				if (omcPickKMPOL == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMPOL0, CarPos, true);
+				else if (omcPickKMPOL == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMPOL1, CarPos, true);
+				else if (omcPickKMPOL == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMPOL2, CarPos, true);
+				else if (omcPickKMPOL == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KMPOL3, CarPos, true);
+			}
+			else if (omcSirG == 21)
+			{
+				System::Log("OldMedicalCar siren KN1");
+				int omcPickKN1 = Math::rand() % 1;
+				if (omcPickKN1 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KN10, CarPos, true);
+			}
+			else if (omcSirG == 22)
+			{
+				System::Log("OldMedicalCar siren KN2");
+				int omcPickKN2 = Math::rand() % 1;
+				if (omcPickKN2 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KN20, CarPos, true);
+			}
+			else if (omcSirG == 23)
+			{
+				System::Log("OldMedicalCar siren KN3");
+				int omcPickKN3 = Math::rand() % 1;
+				if (omcPickKN3 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KN30, CarPos, true);
+			}
+			else if (omcSirG == 24)
+			{
+				System::Log("OldMedicalCar siren KN4");
+				int omcPickKN4 = Math::rand() % 1;
+				if (omcPickKN4 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KN40, CarPos, true);
+			}
+			else if (omcSirG == 25)
+			{
+				System::Log("OldMedicalCar siren KP1");
+				int omcPickKP1 = Math::rand() % 1;
+				if (omcPickKP1 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KP10, CarPos, true);
+			}
+			else if (omcSirG == 26)
+			{
+				System::Log("OldMedicalCar siren KP2");
+				int omcPickKP2 = Math::rand() % 2;
+				if (omcPickKP2 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KP20, CarPos, true);
+				else if (omcPickKP2 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KP21, CarPos, true);
+			}
+			else if (omcSirG == 27)
+			{
+				System::Log("OldMedicalCar siren KR1");
+				int omcPickKR1 = Math::rand() % 1;
+				if (omcPickKR1 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KR10, CarPos, true);
+			}
+			else if (omcSirG == 28)
+			{
+				System::Log("OldMedicalCar siren KR2");
+				int omcPickKR2 = Math::rand() % 1;
+				if (omcPickKR2 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KR20, CarPos, true);
+			}
+			else if (omcSirG == 29)
+			{
+				System::Log("OldMedicalCar siren KS1");
+				int omcPickKS1 = Math::rand() % 4;
+				if (omcPickKS1 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KS10, CarPos, true);
+				else if (omcPickKS1 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KS11, CarPos, true);
+				else if (omcPickKS1 == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KS12, CarPos, true);
+				else if (omcPickKS1 == 3)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KS13, CarPos, true);
+			}
+			else if (omcSirG == 30)
+			{
+				System::Log("OldMedicalCar siren KS2");
+				int omcPickKS2 = Math::rand() % 3;
+				if (omcPickKS2 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KS20, CarPos, true);
+				else if (omcPickKS2 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KS21, CarPos, true);
+				else if (omcPickKS2 == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KS22, CarPos, true);
+			}
+			else if (omcSirG == 31)
+			{
+				System::Log("OldMedicalCar siren KU1");
+				int omcPickKU1 = Math::rand() % 3;
+				if (omcPickKU1 == 0)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KU10, CarPos, true);
+				else if (omcPickKU1 == 1)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KU11, CarPos, true);
+				else if (omcPickKU1 == 2)
+					soundID = Audio::PlaySample3D(OMC_SIREN_KU12, CarPos, true);
+			}
+			else
+			// OldMedicalCar siren end
+			if (v.HasCommand("DummySiren480K"))
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/480K/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/480K/Siren02.wav", CarPos, true);
+			}
+			else if (v.HasCommand("DummySiren80K"))
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/80K/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/80K/Siren02.wav", CarPos, true);
+			}
+			else if (v.HasCommand("DummySirenMotorola"))
+			{
+				switch(rand()%4)
+				{
+					case 0 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Motorola/Siren02.wav", CarPos, true);	break;
+					case 1 : 	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Motorola/Siren03.wav", CarPos, true);	break;
+					case 2 :
+					{
+						if (rand()%2 == 0 && v.GetVehicleType() == VT_AMBULANCE_RTW)	
+							soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Motorola/Wail with mechanical hilo.wav", CarPos, true);
+						else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Motorola/Wail.wav", CarPos, true);
+					}
+					break;
+					case 3 : 	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Motorola/Yelp.wav", CarPos, true);		break;
+				}
+			}
+			else if (v.HasCommand("DummySirenMotorolaAirhorn"))
+			{
+				switch(rand()%3)
+				{
+					case 0 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Motorola/Siren01 airhorn.wav", CarPos, true);	break;
+					case 1 : 	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Motorola/Siren02.wav", CarPos, true);			break;
+					case 2 : 	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Motorola/Wail airhorn.wav", CarPos, true);		break;
+				}
+			}
+			else if (v.HasCommand("DummySirenOmega"))
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Omega/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Omega/Siren02.wav", CarPos, true);
+			}
+			else if (v.HasCommand("DummySirenTouchmaster"))
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Touchmaster/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Touchmaster/Siren02.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_BCV7) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_EMSCAR6) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPD_FURY) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPD_FURY2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPD_UMPC_FURY) == 0||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPD_UMPC_FURY2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPD_AMC) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), LAPD_WAGON_IMPALA) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren01 alternate.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren02 alternate.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_CROWN01) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_CROWN02) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_SEAGRAVE01) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_TILLER2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_TILLER3) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren01 alternate.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren02 alternate airhorn.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_EMSCAR5) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CRASHTENDER) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPP_FURY78) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAAP_MALIBU79) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAAP_NOVA) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAAP_MAVERICK) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren02.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_BLS1) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS1) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS3) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_BCV6) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_BRUSH2) == 0)
+			{
+				switch(rand()%3)
+				{
+					case 0:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren01.wav", CarPos, true);			break;
+					case 1:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren02.wav", CarPos, true);			break;
+					case 2:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren03 mech hilo.wav", CarPos, true);	break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_ALS1) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_ALS2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_ALS3) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_BLS1) == 0)
+			{
+				switch(rand()%3)
+				{
+					case 0:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/80K/Siren01.wav", CarPos, true);					break;
+					case 1:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/80K/Siren03 mech hilo.wav", CarPos, true);		break;
+					case 2:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/80K/Siren02.wav", CarPos, true);					break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_BLS2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_BLS2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS4) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS5) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_SWR) == 0)
+			{
+				switch(rand()%3)
+				{
+					case 0:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren01.wav", CarPos, true);				break;
+					case 1:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren05 mech airhorn.wav", CarPos, true);	break;
+					case 2:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren02.wav", CarPos, true);				break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_EMSCAR3) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_BCV3) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_BCV4) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_BCV5) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPD_SUV2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPD_SUV5) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPD_SUV6) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAPP_ASPEN) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAAP_LEBARON) == 0)
+			{
+				switch(rand()%2)
+				{
+					case 0:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren01.wav", CarPos, true);		break;
+					case 1:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/siren02.wav", CarPos, true);		break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE08_BLS1) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE08_BLS2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_EMSCAR4) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_EMSCAR6) == 0)
+			{
+				switch(rand()%3)
+				{
+					case 0:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren01 alternate.wav", CarPos, true);				break;
+					case 1:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren02 alternate.wav", CarPos, true);				break;
+					case 2:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren03 alternate mech hilo.wav", CarPos, true);	break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_WARD01) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren02 airhorn.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE08) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_VAN_PELT01) == 0)
+			{
+				switch(rand()%4)
+				{
+					case 0 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren02 airhorn.wav", CarPos, true);						break;
+					case 1 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren03 mech.wav", CarPos, true);							break;
+					case 2 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren01.wav", CarPos, true);								break;
+					case 3 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Super Chief/Siren01 alternate airhorn.wav", CarPos, true);		break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_TILLER4) == 0)
+			{
+				switch(rand()%3)
+				{
+					case 0 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Q2B/Siren01.wav", CarPos, true);					break;
+					case 1 : 	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren02 airhorn.wav", CarPos, true);		break;
+					case 2 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren04 q2b.wav", CarPos, true);			break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_COUNTY01) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_COUNTY02) == 0)
+			{
+				switch(rand()%2)
+				{
+					case 0 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Q2B/Siren02.wav", CarPos, true);		break;
+					case 1 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Q2B/Siren03.wav", CarPos, true);		break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_PRIVATE_AMBULANCE01) == 0)
+			{
+				switch(rand()%3)
+				{
+					case 0 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Q2B/Siren02 goodhew.wav", CarPos, true);		break;
+					case 1 : 	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren01.wav", CarPos, true);			break;
+					case 2 :	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA200/Siren02.wav", CarPos, true);			break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE09) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_SEAGRAVE02) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_TILLER2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_FOAMCARRIER) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Super Chief/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Super Chief/Siren02.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_CROWN03) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_HAZMAT2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_USAR) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren01 airhorn.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren02.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_HEAVY_UTILITY) == 0)
+			{
+				switch (rand()%4)
+				{
+					case 0:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren01 alternate.wav", CarPos, true);				break;
+					case 1:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA20/Siren02 alternate airhorn.wav", CarPos, true);		break;
+					case 2:		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Super Chief/Siren01.wav", CarPos, true);					break;
+					case 3: 	soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Super Chief/Siren02.wav", CarPos, true);					break;
+				}
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_CV_LASD) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_CAPRICE) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_CAPRICE93_ALT1) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_VAN2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_MCU01) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA4000/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA4000/Siren02.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_HES2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_HES3) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_MALIBU80) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_MALIBU82) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_AMC) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_FURY) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_NOVA78) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_GRAN_FURY) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Unitrol 800/Siren01 alternate.wav", CarPos, true);
+				else 					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Unitrol 800/Siren02 alternate.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_LASD_MALIBU79) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_UMPC_MALIBU80) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_VOLARE) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Unitrol 800/Siren01 alternate.wav", CarPos, true);
+				else 					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Unitrol 800/Siren02 alternate.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_LASD_CAPRICE91) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_CAPRICE92_ALT1) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_CAPRICE94) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_CAPRICE94_ALT1) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LASD_VAN) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_SUV_LASD) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAAP_CAPRICE86) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_LAAP_CAPRICE89) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Vcon/Siren01.wav", CarPos, true);
+				else 					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Vcon/Siren02.wav", CarPos, true);
+			}
+ 			else if (StrCompare(v.GetPrototypeFileName(), OBJ_PRIVATE_AMBULANCE03) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_USFS01) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_USFS02) == 0)
+ 			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA300/Siren01 alternate.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA300/Siren02 alternate.wav", CarPos, true);
+ 			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_USFS03) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_USFS04) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Unitrol 800/Siren01.wav", CarPos, true);
+				else 					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Unitrol 800/Siren02.wav", CarPos, true);
+			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_HES) == 0)
+				soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/Touchmaster/Siren02 lacofd.wav", CarPos, true);
+ 			else if(StrCompare(v.GetPrototypeFileName(), OBJ_CV_CHP) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CV_CHP2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CV_CHP3) == 0 ||
+ 			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_CAPRICE) == 0 ||
+ 			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_CAPRICE2) == 0 ||
+ 			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_MUSTANG) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_CAPRICE89) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_LTD91) == 0)
+ 			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA500/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA500/Siren02.wav", CarPos, true);
+ 			}
+			else if(StrCompare(v.GetPrototypeFileName(), OBJ_CHP_CAPRICE3) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_CAPRICE89_SLICKTOP) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_LTD91_SLICKTOP) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_MUSTANG2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_CAMARO) == 0)
+ 			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA500/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA500/Siren02.wav", CarPos, true);
+ 			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_CHP_DIPLOMAT) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_DIPLOMAT2) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_IMPALA82) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_LTD84) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_REGIS) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_MONACO74) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_MONACO78) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_CORONET) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA1000/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA1000/Siren02.wav", CarPos, true);
+ 			}
+			else if (StrCompare(v.GetPrototypeFileName(), OBJ_CHP_MUSTANG82) == 0 ||
+			StrCompare(v.GetPrototypeFileName(), OBJ_CHP_MUSTANG85) == 0)
+			{
+				if (rand()%2 == 0)		soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA1000/Siren01.wav", CarPos, true);
+				else					soundID = Audio::PlaySample3D("mod:Audio/FX/Sirens/PA1000/Siren02.wav", CarPos, true);
+			}
+			GameObject mDummy =  Game::CreateObject("mod:Prototypes/Objects/Misc/empty.e4p", NAME_DUMMYOBJECT);
+			v.AssignCommand(DUMMY_HASSIREN);
+			v.SetUserData(soundID);
+			mDummy.Hide();
+			//mDummy.SetUserData(v.GetID());
+			mDummy.SetUserData(soundID);
+			mDummy.AttachSound(soundID);
+			mDummy.PushActionExecuteCommand(ACTION_NEWLIST, DUMMY_UPDATEPOS, &v, 0, false);
+			return;
+		}
+		else if (v.HasCommand(DUMMY_HASSIREN))
+		{
+			System::Log("Stop sample via VcmdSiren");
+			if (childID == 1)
+				v.EnableBlueLights(false);
+			int CarID = v.GetUserData();
+			int ref = v.GetUserData();
+			v.UnattachSound(ref);
+			Audio::StopSample(ref);
+			int mSirTest;
+			GameObjectList list = Game::GetGameObjects(NAME_DUMMYOBJECT);
+			for(int i=0; i<list.GetNumObjects(); i++)
+			{
+				GameObject *obj = list.GetObject(i);
+				if (obj->GetUserData() == CarID)
+					mSirTest = i;
+			}
+			GameObject *obj = list.GetObject(mSirTest);
+			obj->PushActionDeleteOwner(ACTION_NEWLIST);
+
+			if (v.HasCommand(DUMMY_HASSIREN))
+				v.RemoveCommand(DUMMY_HASSIREN);
+
+			return;
+		}
+	}
+};
+
+object DummySiren480K : CommandScript
+{
+	DummySiren480K()
+	{
+		SetGroupID(DummyGroup);
+	}
+};
+
+object DummySiren80K : CommandScript
+{
+	DummySiren80K()
+	{
+		SetGroupID(DummyGroup);
+	}
+};
+
+object DummySirenMotorola : CommandScript
+{
+	DummySirenMotorola()
+	{
+		SetGroupID(DummyGroup);
+	}
+};
+
+object DummySirenMotorolaAirhorn : CommandScript
+{
+	DummySirenMotorolaAirhorn()
+	{
+		SetGroupID(DummyGroup);
+	}
+};
+
+object DummySirenOmega : CommandScript
+{
+	DummySirenOmega()
+	{
+		SetGroupID(DummyGroup);
+	}
+};
+
+object DummySirenTouchmaster : CommandScript
+{
+	DummySirenTouchmaster()
+	{
+		SetGroupID(DummyGroup);
+	}
+};
+
+object DummyUpdatePos : CommandScript
+{
+	DummyUpdatePos()
+	{
+		SetGroupID(DummyGroup);
+	}
+
+  	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		Vehicle v(Target);
+		GameObject mDummy(Caller);
+
+		if (!v.IsValid() || v.GetEnergy() <= 0.1f*v.GetMaxEnergy() || v.IsDestroyed())
+		{
+			int ref = mDummy.GetUserData();
+			mDummy.UnattachSound(ref);
+			Audio::StopSample(ref);
+
+			if (v.HasCommand(DUMMY_HASSIREN))
+				v.RemoveCommand(DUMMY_HASSIREN);
+
+			mDummy.PushActionDeleteOwner(ACTION_NEWLIST);
+		} else
+		{
+			if (v.IsCurrentAction(EACTION_FINDPATH))
+			{
+				if (!v.HasCommand(DUMMY_FINDPATH))
+					v.AssignCommand(DUMMY_FINDPATH);
+			}
+			Vector vPos = v.GetPosition();
+			mDummy.SetPosition(vPos);
+			mDummy.PushActionExecuteCommand(ACTION_NEWLIST, DUMMY_UPDATEPOS, Target, childID, false);
+		}
+
+		if (v.HasCommand(DUMMY_FINDPATH))
+		{
+			if (!v.IsCurrentAction(EACTION_FINDPATH) && v.HasCommand(CMD_AUTOSIREN_OFF) && (v.GetNumActions() == 0 || v.IsCurrentAction(EACTION_EXTINGUISH)))
+			{
+				if (v.HasCommand(DUMMY_HASSIREN))
+					v.RemoveCommand(DUMMY_HASSIREN);
+
+				if (v.HasCommand(DUMMY_FINDPATH))
+					v.RemoveCommand(DUMMY_FINDPATH);
+
+				int CarID = v.GetUserData();
+				int ref = v.GetUserData();
+				v.UnattachSound(ref);
+				Audio::StopSample(ref);
+
+				GameObjectList list = Game::GetGameObjects(NAME_DUMMYOBJECT);
+				for(int i = 0; i < list.GetNumObjects(); i++)
+				{
+					int mSirTest;
+					GameObject *obj = list.GetObject(i);
+					if (obj->GetUserData() == CarID)
+					{
+						mSirTest = i;
+						GameObject *obj = list.GetObject(mSirTest);
+						obj->PushActionDeleteOwner(ACTION_NEWLIST);
+						if (v.HasCommand(DUMMY_HASSIREN))
+							v.RemoveCommand(DUMMY_HASSIREN);
+						if (v.HasCommand(DUMMY_FINDPATH))
+							v.RemoveCommand(DUMMY_FINDPATH);
+					}
+				}
+			}
+		}
+	}
+};
+
+object DummyDisableSiren : CommandScript
+{
+	DummyDisableSiren()
+	{
+		SetGroupID(DummyGroup);
+	}
+
+  	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		Vehicle v(Caller);
+		if (childID == 1)
+		{
+			v.EnableBlueLights(false);
+		}
+
+		//int CarID = v.GetID();
+		int CarID = v.GetUserData();
+		int ref = v.GetUserData();
+		v.UnattachSound(ref);
+		Audio::StopSample(ref);
+
+		GameObjectList list = Game::GetGameObjects(NAME_DUMMYOBJECT);
+		for(int i = 0; i < list.GetNumObjects(); i++)
+		{
+			GameObject *obj = list.GetObject(i);
+			if (obj->GetUserData() == CarID)
+			{
+				int mSirTest = i;
+
+				GameObject *obj = list.GetObject(mSirTest);
+				obj->PushActionDeleteOwner(ACTION_NEWLIST);
+
+				if (v.HasCommand(DUMMY_HASSIREN))
+					v.RemoveCommand(DUMMY_HASSIREN);
+				if (v.HasCommand(DUMMY_FINDPATH))
+					v.RemoveCommand(DUMMY_FINDPATH);
+				if (v.HasCommand(DUMMY_GETTIL))
+					v.SetUserData(v.GetID());
+			}
+		}
+	}
+};
+
+object DummyFindPath : CommandScript
+{
+	DummyFindPath()
+	{
+		SetGroupID(DummyGroup);
+	}
+};
+
+object DummyHasSiren : CommandScript
+{
+	DummyHasSiren()
+	{
+		SetGroupID(DummyGroup);
+	}
+};
+
+object DummyCode2 : CommandScript
+{
+	DummyCode2()
+	{
+		SetGroupID(DummyGroup);
+	}
+};
