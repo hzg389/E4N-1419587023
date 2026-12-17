@@ -1,0 +1,84 @@
+EM3LA fix V1.6.20 2026-12-17 16:22:25 PowerShell 5.1.22621.4391 mod E:\SteamLibrary\steamapps\common\EMERGENCY 4 Deluxe\Mods\Project Nostalgia EM3
+em3la_m01.e4m already ok: persons 93, table 534, entry points 4
+em3la_m02.e4m already ok: persons 183, table 612, entry points 4
+em3la_m03.e4m already ok: persons 23, table 335, entry points 4
+em3la_m04.e4m already ok: persons 127, table 713, entry points 4
+em3la_m05.e4m already ok: persons 22, table 273, entry points 4
+em3la_m06.e4m already ok: persons 27, table 495, entry points 4
+em3la_m07.e4m already ok: persons 111, table 863, entry points 4
+em3la_m08.e4m already ok: persons 64, table 360, entry points 6
+em3la_m09.e4m already ok: persons 57, table 458, entry points 6
+em3la_m10.e4m already ok: persons 85, table 705, entry points 4
+em3la_m11.e4m already ok: persons 56, table 554, entry points 6
+em3la_m12.e4m already ok: persons 36, table 577, entry points 4
+em3la_m13.e4m already ok: persons 900, table 731, entry points 4
+em3la_m14.e4m already ok: persons 77, table 666, entry points 6
+em3la_m15.e4m already ok: persons 98, table 703, entry points 6
+em3la_m16.e4m already ok: persons 101, table 855, entry points 4
+em3la_m17.e4m already ok: persons 68, table 419, entry points 5
+em3la_m18.e4m already ok: persons 51, table 771, entry points 4
+em3la_m19.e4m already ok: persons 201, table 724, entry points 4
+after: em3la_m01.e4m ok
+after: em3la_m02.e4m ok
+after: em3la_m03.e4m ok
+after: em3la_m04.e4m ok
+after: em3la_m05.e4m ok
+after: em3la_m06.e4m ok
+after: em3la_m07.e4m ok
+after: em3la_m08.e4m ok
+after: em3la_m09.e4m ok
+after: em3la_m10.e4m ok
+after: em3la_m11.e4m ok
+after: em3la_m12.e4m ok
+after: em3la_m13.e4m ok
+after: em3la_m14.e4m ok
+after: em3la_m15.e4m ok
+after: em3la_m16.e4m ok
+after: em3la_m17.e4m ok
+after: em3la_m18.e4m ok
+after: em3la_m19.e4m ok
+em3la_m01.e4m 1619 already ok: roles done 0, missing 0 
+em3la_m02.e4m 1619 already ok: roles done 1, missing 0 
+em3la_m03.e4m 1619 already ok: roles done 4, missing 0 
+em3la_m04.e4m 1619 already ok: roles done 40, missing 0 
+em3la_m05.e4m 1619 already ok: roles done 0, missing 0 
+em3la_m06.e4m 1619 already ok: roles done 3, missing 0 
+em3la_m07.e4m 1619 already ok: roles done 1, missing 0 
+em3la_m08.e4m 1619 already ok: roles done 32, missing 0 
+em3la_m09.e4m 1619 already ok: roles done 0, missing 0 
+em3la_m10.e4m 1619 already ok: roles done 10, missing 0 
+em3la_m11.e4m 1619 already ok: roles done 8, missing 0 
+em3la_m12.e4m 1619 already ok: roles done 2, missing 0 
+em3la_m13.e4m 1619 already ok: roles done 95, missing 0 
+em3la_m14.e4m 1619 already ok: roles done 0, missing 0 
+em3la_m15.e4m 1619 already ok: roles done 0, missing 0 
+em3la_m16.e4m 1619 already ok: roles done 7, missing 0 
+em3la_m17.e4m 1619 already ok: roles done 1, missing 0 
+em3la_m18.e4m 1619 already ok: roles done 0, missing 0 
+em3la_m19.e4m 1619 already ok: roles done 10, missing 0 
+em3la_commands.script installed
+em3la_m04.script already has the arrival line
+em3la_m07.script already has the arrival line
+em3la_m08.script already has the arrival line
+em3la_m19.script already has the arrival line
+texts added: 0
+after 1619: em3la_m01.e4m ok
+after 1619: em3la_m02.e4m ok
+after 1619: em3la_m03.e4m ok
+after 1619: em3la_m04.e4m ok
+after 1619: em3la_m05.e4m ok
+after 1619: em3la_m06.e4m ok
+after 1619: em3la_m07.e4m ok
+after 1619: em3la_m08.e4m ok
+after 1619: em3la_m09.e4m ok
+after 1619: em3la_m10.e4m ok
+after 1619: em3la_m11.e4m ok
+after 1619: em3la_m12.e4m ok
+after 1619: em3la_m13.e4m ok
+after 1619: em3la_m14.e4m ok
+after 1619: em3la_m15.e4m ok
+after 1619: em3la_m16.e4m ok
+after 1619: em3la_m17.e4m ok
+after 1619: em3la_m18.e4m ok
+after 1619: em3la_m19.e4m ok
+furniture V1.6.20: added 0, open houses added 0, already there 265, no model 0, errors 0, Data E:\SteamLibrary\steamapps\common\EMERGENCY 4 Deluxe\Data

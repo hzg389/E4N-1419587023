@@ -1,0 +1,256 @@
+//******************************************************************************************
+// em3la_commands.script (Nostalgia_EM3 V1.6.19): what the EM3 LA missions (61-79) need and EM4 does not have.
+// 1 Gate switch boxes (missions 64, 68, 79): LA Mod 2.5's ToggleGate / ToggleGate2 were commands on EM3 persons and never
+//   reached EM4. Owner's wish: only engineers open them. Same names on the map as in EM3: togglegate_switch / _gate /
+//   _vo / _light (animations open / close) and togglegate2_* (opening / closing).
+// 2 Evidence (mission 67): EM3 police picked up the pistol gun01 with the built-in PickUp; EM4's PickUp takes only cones,
+//   flares and barricades. A police officer now takes it as evidence; that fulfils the mission's gun objective.
+// The mission scripts call DummyEm3LaArrive from OnSquadVehicleArrived (one line, added by Nostalgia_EM3LA_Fix.ps1);
+// it hands the commands to the people in the arriving car, nothing runs on a timer.
+// Rules from crashes: one short if per test, every statement under 200 characters, no modulo.
+//******************************************************************************************
+
+const char EM3LA_SW1[]		= "togglegate_switch";
+const char EM3LA_GATE1[]	= "togglegate_gate";
+const char EM3LA_VO1[]		= "togglegate_vo";
+const char EM3LA_TL1[]		= "togglegate_light";
+const char EM3LA_SW2[]		= "togglegate2_switch";
+const char EM3LA_GATE2[]	= "togglegate2_gate";
+const char EM3LA_VO2[]		= "togglegate2_vo";
+const char EM3LA_TL2[]		= "togglegate2_light";
+const char EM3LA_GUN[]		= "gun01";
+const char EM3LA_CMDGATE[]	= "PcmdEm3LaGate";
+const char EM3LA_CMDGUN[]	= "PcmdEm3LaEvidence";
+const char EM3LA_DOGATE[]	= "DummyEm3LaGateDo";
+const char EM3LA_DOGUN[]	= "DummyEm3LaEvidenceDo";
+const char EM3LA_OBJGUN[]	= "EM3LA07_GUN";
+const char EM3LA_PEOD[]		= "mod:Prototypes/Persons/03 LA Police/lapd_bomb_squad.e4p";
+const char EM3LA_PHAZ[]		= "mod:Prototypes/Persons/02 LA Fire Department/ff_hazmat.e4p";
+const char HINT_EM3LA_GATE[]	= "Gate switched.";
+const char HINT_EM3LA_GUN[]	= "The pistol is secured as evidence.";
+
+object DummyEm3LaArrive : CommandScript
+{
+	// an engineer: has the game's Use command and is neither police, bomb squad nor hazmat
+	bool Em3LaEngineer_a(Person *p)
+	{
+		if (!p->HasCommand("Use"))
+			return false;
+		if (p->HasCommand("PcmdArrest2") || p->HasCommand("Arrest"))
+			return false;
+		if (StrCompare(p->GetPrototypeFileName(), EM3LA_PEOD) == 0)
+			return false;
+		if (StrCompare(p->GetPrototypeFileName(), EM3LA_PHAZ) == 0)
+			return false;
+		return true;
+	}
+
+	DummyEm3LaArrive()
+	{
+	}
+
+	bool CheckPossible(GameObject *Caller)
+	{
+		return false;
+	}
+
+	bool CheckTarget(GameObject *Caller, Actor *Target, int childID)
+	{
+		return true;
+	}
+
+	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		Vehicle v(Caller);
+		if (!v.IsValid())
+			return;
+		GameObjectList s1 = Game::GetGameObjects(EM3LA_SW1);
+		GameObjectList s2 = Game::GetGameObjects(EM3LA_SW2);
+		GameObjectList gl = Game::GetGameObjects(EM3LA_GUN);
+		bool gates = false;
+		if (s1.GetNumObjects() > 0 || s2.GetNumObjects() > 0)
+			gates = true;
+		bool gun = false;
+		if (gl.GetNumObjects() > 0)
+			gun = true;
+		PersonList ps = v.GetPassengers();
+		for (int i = 0; i < ps.GetNumPersons(); i++)
+		{
+			Person *p = ps.GetPerson(i);
+			if (gates && !p->HasCommand(EM3LA_CMDGATE) && Em3LaEngineer_a(p))
+				p->AssignCommand(EM3LA_CMDGATE);
+			if (!gun || p->HasCommand(EM3LA_CMDGUN))
+				continue;
+			if (p->HasCommand("PcmdArrest2") || p->HasCommand("Arrest"))
+				p->AssignCommand(EM3LA_CMDGUN);
+		}
+	}
+};
+
+object PcmdEm3LaGate : CommandScript
+{
+	PcmdEm3LaGate()
+	{
+		SetIcon("Use");
+		SetCursor("Use");
+		SetValidTargets(ACTOR_OBJECT);
+		SetPossibleCallers(ACTOR_PERSON);
+		SetPriority(650);
+	}
+
+	bool CheckPossible(GameObject *Caller)
+	{
+		if (!Caller->IsValid() || Caller->GetType() != ACTOR_PERSON)
+			return false;
+		Person p(Caller);
+		if (p.GetEnteredCarID() != -1 || p.IsCarryingPerson())
+			return false;
+		return true;
+	}
+
+	bool CheckTarget(GameObject *Caller, Actor *Target, int childID)
+	{
+		if (!Caller->IsValid() || !Target->IsValid())
+			return false;
+		if (Target->HasName(EM3LA_SW1))
+			return true;
+		if (Target->HasName(EM3LA_SW2))
+			return true;
+		return false;
+	}
+
+	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		int kind = 1;
+		if (Target->HasName(EM3LA_SW2))
+			kind = 2;
+		Caller->PushActionMove(ACTION_NEWLIST, Target, TARGET_USE);
+		Caller->PushActionTurnTo(ACTION_APPEND, Target);
+		Caller->PushActionWait(ACTION_APPEND, 1.5f);
+		Caller->PushActionExecuteCommand(ACTION_APPEND, EM3LA_DOGATE, Target, kind, false);
+	}
+};
+
+// user data of a gate: 0 closed (as on the map), 1 open
+object DummyEm3LaGateDo : CommandScript
+{
+	DummyEm3LaGateDo()
+	{
+	}
+
+	bool CheckPossible(GameObject *Caller)
+	{
+		return false;
+	}
+
+	bool CheckTarget(GameObject *Caller, Actor *Target, int childID)
+	{
+		return true;
+	}
+
+	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		GameObjectList gates = Game::GetGameObjects(EM3LA_GATE1);
+		GameObjectList tls = Game::GetGameObjects(EM3LA_TL1);
+		ActorList vos = Game::GetActors(EM3LA_VO1);
+		if (childID == 2)
+		{
+			gates = Game::GetGameObjects(EM3LA_GATE2);
+			tls = Game::GetGameObjects(EM3LA_TL2);
+			vos = Game::GetActors(EM3LA_VO2);
+		}
+		for (int i = 0; i < gates.GetNumObjects(); i++)
+		{
+			GameObject *g = gates.GetObject(i);
+			bool open = g->GetUserData() == 0;
+			if (open && childID == 2)
+				g->SetAnimation("opening");
+			if (open && childID != 2)
+				g->SetAnimation("open");
+			if (!open && childID == 2)
+				g->SetAnimation("closing");
+			if (!open && childID != 2)
+				g->SetAnimation("close");
+			if (open)
+				g->SetUserData(1);
+			if (!open)
+				g->SetUserData(0);
+			if (i < vos.GetNumActors() && open)
+				vos.GetActor(i)->SetVirtualObjectTerrain("Road");
+			if (i < vos.GetNumActors() && !open)
+				vos.GetActor(i)->SetVirtualObjectTerrain("Barricade");
+			if (i < tls.GetNumObjects() && open)
+				tls.GetObject(i)->EnableTrafficLight(TLT_GREEN);
+			if (i < tls.GetNumObjects() && !open)
+				tls.GetObject(i)->EnableTrafficLight(TLT_RED);
+		}
+		Mission::PlayHint(HINT_EM3LA_GATE);
+	}
+};
+
+object PcmdEm3LaEvidence : CommandScript
+{
+	PcmdEm3LaEvidence()
+	{
+		SetIcon("Use");
+		SetCursor("Use");
+		SetValidTargets(ACTOR_OBJECT);
+		SetPossibleCallers(ACTOR_PERSON);
+		SetPriority(650);
+	}
+
+	bool CheckPossible(GameObject *Caller)
+	{
+		if (!Caller->IsValid() || Caller->GetType() != ACTOR_PERSON)
+			return false;
+		GameObjectList gl = Game::GetGameObjects(EM3LA_GUN);
+		if (gl.GetNumObjects() == 0)
+			return false;
+		return true;
+	}
+
+	bool CheckTarget(GameObject *Caller, Actor *Target, int childID)
+	{
+		if (!Caller->IsValid() || !Target->IsValid())
+			return false;
+		if (Target->HasName(EM3LA_GUN))
+			return true;
+		return false;
+	}
+
+	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		Caller->PushActionMove(ACTION_NEWLIST, Target, TARGET_ANY);
+		Caller->PushActionTurnTo(ACTION_APPEND, Target);
+		Caller->PushActionWait(ACTION_APPEND, 1.0f);
+		Caller->PushActionExecuteCommand(ACTION_APPEND, EM3LA_DOGUN, Target, 0, false);
+	}
+};
+
+object DummyEm3LaEvidenceDo : CommandScript
+{
+	DummyEm3LaEvidenceDo()
+	{
+	}
+
+	bool CheckPossible(GameObject *Caller)
+	{
+		return false;
+	}
+
+	bool CheckTarget(GameObject *Caller, Actor *Target, int childID)
+	{
+		return true;
+	}
+
+	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		if (!Target->IsValid())
+			return;
+		GameObject g(Target);
+		g.Hide();
+		g.PushActionDeleteOwner(ACTION_NEWLIST);
+		Mission::SetObjectiveAccomplished(EM3LA_OBJGUN, true);
+		Mission::PlayHint(HINT_EM3LA_GUN);
+	}
+};

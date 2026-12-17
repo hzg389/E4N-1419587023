@@ -230,6 +230,11 @@ object DummyPutStretcherInCar : CommandScript
 		// OldMedicalCar split end
 
 
+
+
+
+
+
 				}
 				else
 				{

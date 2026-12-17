@@ -1,0 +1,1043 @@
+/*************************************************************************************
+VEHICLE VARIANT SWITCHER FOR PROJECT NOSTALGIA
+
+Not for use in other mods!
+*************************************************************************************/
+
+const char OBJ_BATTALION[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle.e4p";
+const char OBJ_BATTALION2[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle2.e4p";
+const char OBJ_BATTALION3[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle3.e4p";
+const char OBJ_BATTALION4[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle4.e4p";
+const char OBJ_BATTALION5[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle5.e4p";
+const char OBJ_BATTALION6[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle6.e4p";
+const char OBJ_BATTALION7[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/battalion_chief_vehicle7.e4p";
+const char OBJ_HES[]						= "mod:Prototypes/Vehicles/02 LA Fire Department/heavy_equipment_squad.e4p";
+const char OBJ_HES2[]						= "mod:Prototypes/Vehicles/02 LA Fire Department/heavy_equipment_squad2.e4p";
+const char OBJ_HES3[]						= "mod:Prototypes/Vehicles/02 LA Fire Department/heavy_equipment_squad3.e4p";
+const char OBJ_ENGINE01[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine1.e4p";
+const char OBJ_ENGINE02[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine2.e4p";
+const char OBJ_ENGINE03[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine3.e4p";
+const char OBJ_ENGINE04[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine4.e4p";
+const char OBJ_ENGINE05[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine5.e4p";
+const char OBJ_ENGINE06[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine6.e4p";
+const char OBJ_ENGINE07[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine7.e4p";
+const char OBJ_ENGINE08[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine8.e4p";
+const char OBJ_ENGINE09[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine9.e4p";
+const char OBJ_ENGINE10[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine10.e4p";
+const char OBJ_ENGINE11[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine11.e4p";
+const char OBJ_ENGINE_CROWN01[]				= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_crown01.e4p";
+const char OBJ_ENGINE_CROWN02[]				= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_crown02.e4p";
+const char OBJ_ENGINE_CROWN03[]				= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_crown03.e4p";
+const char OBJ_ENGINE_SEAGRAVE01[]			= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_seagrave01.e4p";
+const char OBJ_ENGINE_SEAGRAVE02[]			= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_seagrave02.e4p";
+const char OBJ_ENGINE_WARD01[]				= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_ward01.e4p";
+const char OBJ_ENGINE_VAN_PELT01[]			= "mod:Prototypes/Vehicles/02 LA Fire Department/fire_engine_van_pelt01.e4p";
+const char OBJ_HAZMATSQUAD[]				= "mod:Prototypes/Vehicles/02 LA Fire Department/hazmat_squad.e4p";
+const char OBJ_HAZMATSQUAD2[]				= "mod:Prototypes/Vehicles/02 LA Fire Department/hazmat_squad2.e4p";
+const char OBJ_TILLER[]						= "mod:Prototypes/Vehicles/02 LA Fire Department/tiller_cabin.e4p";
+const char OBJ_TILLER2[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/tiller_cabin2.e4p";
+const char OBJ_TILLER3[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/tiller_cabin3.e4p";
+const char OBJ_TILLER4[]					= "mod:Prototypes/Vehicles/02 LA Fire Department/tiller_cabin4.e4p";
+
+const char CV_EMS[]							= "mod:Prototypes/Vehicles/01 LA Ambulance/cv_ems.e4p";
+const char CV_EMS2[]						= "mod:Prototypes/Vehicles/01 LA Ambulance/cv_ems2.e4p";
+const char CV_EMS3[]						= "mod:Prototypes/Vehicles/01 LA Ambulance/cv_ems3.e4p";
+const char FURY76_EMS[]						= "mod:Prototypes/Vehicles/01 LA Ambulance/fury76_ems.e4p";
+const char CATALINA_EMS[]					= "mod:Prototypes/Vehicles/01 LA Ambulance/catalina_ems.e4p";
+const char MERCURY_EMS[]					= "mod:Prototypes/Vehicles/01 LA Ambulance/monterey72_ems.e4p";
+const char CORONERS_VAN[]					= "mod:Prototypes/Vehicles/01 LA Ambulance/coroners_van.e4p";
+const char CORONERS_VAN2[]					= "mod:Prototypes/Vehicles/01 LA Ambulance/coroners_van2.e4p";
+const char CORONERS_VAN3[]					= "mod:Prototypes/Vehicles/01 LA Ambulance/coroners_van3.e4p";
+const char CORONERS_VAN4[]					= "mod:Prototypes/Vehicles/01 LA Ambulance/coroners_van4.e4p";
+const char OBJ_AMBULANCE01[]				= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance01.e4p";
+const char OBJ_AMBULANCE01_ALS1[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance01_als1.e4p";
+const char OBJ_AMBULANCE02[]				= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance02.e4p";
+const char OBJ_AMBULANCE03[]				= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance03.e4p";
+const char OBJ_AMBULANCE04[]				= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance04.e4p";
+const char OBJ_AMBULANCE04_ALT1[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance04_alternate.e4p";
+const char OBJ_AMBULANCE05[]				= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance05.e4p";
+const char OBJ_AMBULANCE05_ALS1[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance05_als1.e4p";
+const char OBJ_AMBULANCE06_BLS1[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06.e4p";
+const char OBJ_AMBULANCE06_BLS2[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_bls2.e4p";
+const char OBJ_AMBULANCE06_ALS1[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als1.e4p";
+const char OBJ_AMBULANCE06_ALS2[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als2.e4p";
+const char OBJ_AMBULANCE06_ALS3[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als3.e4p";
+const char OBJ_AMBULANCE06_ALS4[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als4.e4p";
+const char OBJ_AMBULANCE06_ALS5[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance06_als5.e4p";
+const char OBJ_AMBULANCE07_BLS1[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_bls1.e4p";
+const char OBJ_AMBULANCE07_ALS1[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_als1.e4p";
+const char OBJ_AMBULANCE07_ALS2[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_als2.e4p";
+const char OBJ_AMBULANCE07_ALS3[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_als3.e4p";
+const char OBJ_AMBULANCE07_BLS2[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance07_bls2.e4p";
+const char OBJ_AMBULANCE08_BLS1[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance08_bls1.e4p";
+const char OBJ_AMBULANCE08_BLS2[]			= "mod:Prototypes/Vehicles/01 LA Ambulance/ambulance08_bls2.e4p";
+const char OBJ_PRIVATE_AMBULANCE01[]		= "mod:Prototypes/Vehicles/01 LA Ambulance/private_ambulance01.e4p";
+const char OBJ_PRIVATE_AMBULANCE02[]		= "mod:Prototypes/Vehicles/01 LA Ambulance/private_ambulance02.e4p";
+const char OBJ_PRIVATE_AMBULANCE03[]		= "mod:Prototypes/Vehicles/01 LA Ambulance/private_ambulance03.e4p";
+const char OBJ_PRIVATE_AMBULANCE04[]		= "mod:Prototypes/Vehicles/01 LA Ambulance/private_ambulance04.e4p";
+
+const char LAPD_MOTORCYCLE[]				= "mod:Prototypes/Vehicles/03 LA Police/motorcycle_lapd.e4p";
+const char LAPD_MOTORCYCLE2[]				= "mod:Prototypes/Vehicles/03 LA Police/motorcycle_lapd2.e4p";
+const char CV_LAPD[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_lapd.e4p";
+const char CV_LAPD2[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_lapd2.e4p";
+const char CV_LAPD3[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_lapd3.e4p";
+const char LAPD_CAPRICE[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_caprice.e4p";
+const char LAPD_CAPRICE94[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_caprice94.e4p";
+const char LAPD_CAPRICE94T[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_caprice94t.e4p";
+const char LAPD_CAPRICE2[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_caprice2.e4p";
+const char CV_LAPD_SLICKTOP[]				= "mod:Prototypes/Vehicles/03 LA Police/cv_lapd_slicktop.e4p";
+const char LAPD_CAPRICE_SLICKTOP[]			= "mod:Prototypes/Vehicles/03 LA Police/lapd_slicktop_caprice.e4p";
+const char LAPD_CAPRICE94_SLICKTOP[]		= "mod:Prototypes/Vehicles/03 LA Police/lapd_slicktop_caprice94.e4p";
+const char LAPD_LTD_SLICKTOP[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_slicktop_ltd83.e4p";
+const char LAPD_GRAN_FURY_SLICKTOP[]		= "mod:Prototypes/Vehicles/03 LA Police/lapd_slicktop_gran_fury80.e4p";
+const char LAPD_CAPRICE90[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_caprice90.e4p";
+const char LAPD_CAPRICE89[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_caprice89.e4p";
+const char LAPD_CAPRICE86[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_caprice86.e4p";
+const char LAPD_IMPALA82[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_impala82.e4p";
+const char LAPD_LTD88[]						= "mod:Prototypes/Vehicles/03 LA Police/lapd_ltd88.e4p";
+const char LAPD_LTD91[]						= "mod:Prototypes/Vehicles/03 LA Police/lapd_ltd.e4p";
+const char LAPD_LTD83[]						= "mod:Prototypes/Vehicles/03 LA Police/lapd_ltd83.e4p";
+const char LAPD_LTD85[]						= "mod:Prototypes/Vehicles/03 LA Police/lapd_ltd85.e4p";
+const char LAPD_FAIRMONT[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_fairmont.e4p";
+const char LAPD_GRAN_FURY[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_gran_fury80.e4p";
+const char LAPD_FURY[]						= "mod:Prototypes/Vehicles/03 LA Police/lapd_fury78.e4p";
+const char LAPD_FURY2[]						= "mod:Prototypes/Vehicles/03 LA Police/lapd_fury76.e4p";
+const char SUV_BOMB_SQUAD[]					= "mod:Prototypes/Vehicles/03 LA Police/suv_bomb_squad.e4p";
+const char SUV_BOMB_SQUAD2[]				= "mod:Prototypes/Vehicles/03 LA Police/suv_bomb_squad2.e4p";
+const char CV_UMPC[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_umpc.e4p";
+const char CV_UMPC2[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_umpc2.e4p";
+const char LAPD_UMPC_LTD91[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_ltd.e4p";
+const char LAPD_UMPC_LTD83[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_ltd83.e4p";
+const char LAPD_UMPC_CAPRICE[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_caprice.e4p";
+const char LAPD_UMPC_CAPRICE88[]			= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_caprice88.e4p";
+const char LAPD_UMPC_CAPRICE86[]			= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_caprice86.e4p";
+const char LAPD_UMPC_IMPALA82[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_impala82.e4p";
+const char LAPD_UMPC_FAIRMONT[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_fairmont.e4p";
+const char LAPD_UMPC_GRAN_FURY[]			= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_gran_fury80.e4p";
+const char LAPD_UMPC_FURY[] 				= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_fury78.e4p";
+const char LAPD_UMPC_FURY2[] 				= "mod:Prototypes/Vehicles/03 LA Police/lapd_umpc_fury76.e4p";
+const char CV_LAPD_K9[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_lapdk9.e4p";
+const char LAPD_CAPRICE94_K9[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_k9_caprice94.e4p";
+const char LAPD_CAPRICE89_K9[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_k9_caprice89.e4p";
+const char LAPD_K9_LTD85[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_k9_ltd85.e4p";
+const char LAPD_K9_FAIRMONT[]				= "mod:Prototypes/Vehicles/03 LA Police/lapd_k9_fairmont.e4p";
+const char LAPD_SUV[]						= "mod:Prototypes/Vehicles/03 LA Police/suv_lapd.e4p";
+const char LAPD_SUV2[]						= "mod:Prototypes/Vehicles/03 LA Police/suv_lapd2.e4p";
+const char LAPD_SUV3[]						= "mod:Prototypes/Vehicles/03 LA Police/suv_lapd3.e4p";
+const char LAPD_SUV4[]						= "mod:Prototypes/Vehicles/03 LA Police/suv_lapd4.e4p";
+const char LAPD_SUV5[]						= "mod:Prototypes/Vehicles/03 LA Police/suv_lapd5.e4p";
+const char LAPD_SUV6[]						= "mod:Prototypes/Vehicles/03 LA Police/suv_lapd6.e4p";
+const char LAPD_WAGON[]						= "mod:Prototypes/Vehicles/03 LA Police/lapd_wagon_impala.e4p";
+const char LAPD_WAGON2[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_wagon_amc.e4p";
+const char LAPD_WAGON3[]					= "mod:Prototypes/Vehicles/03 LA Police/lapd_wagon_satellite.e4p";
+const char LAPD_SWAT_SUV[]					= "mod:Prototypes/Vehicles/03 LA Police/swat_suv.e4p";
+const char LAPD_SWAT_SUV2[]					= "mod:Prototypes/Vehicles/03 LA Police/swat_suv2.e4p";
+const char LAPD_SWAT_VAN[]					= "mod:Prototypes/Vehicles/03 LA Police/swat_van.e4p";
+const char CV_LAAP[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_laap.e4p";
+const char CV_LAAP2[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_laap2.e4p";
+const char CV_LAAP3[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_laap3.e4p";
+const char LAAP_CAPRICE89[]					= "mod:Prototypes/Vehicles/03 LA Police/laap_caprice89.e4p";
+const char LAAP_CAPRICE86[]					= "mod:Prototypes/Vehicles/03 LA Police/laap_caprice86.e4p";
+const char LAAP_LEBARON[] 					= "mod:Prototypes/Vehicles/03 LA Police/laap_lebaron81.e4p";
+const char LAAP_MALIBU79[]					= "mod:Prototypes/Vehicles/03 LA Police/laap_malibu79.e4p";
+const char LAAP_NOVA[]						= "mod:Prototypes/Vehicles/03 LA Police/laap_nova78.e4p";
+const char LAAP_MAVERICK[]					= "mod:Prototypes/Vehicles/03 LA Police/laap_maverick77.e4p";
+const char CV_LAPP[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_lapp.e4p";
+const char LAPP_LTD88[]						= "mod:Prototypes/Vehicles/03 LA Police/lapp_ltd88.e4p";
+const char LAPP_LTD83[]						= "mod:Prototypes/Vehicles/03 LA Police/lapp_ltd83.e4p";
+const char LAPP_CAPRICE[]					= "mod:Prototypes/Vehicles/03 LA Police/lapp_caprice.e4p";
+const char LAPP_GRAN_FURY[]					= "mod:Prototypes/Vehicles/03 LA Police/lapp_gran_fury.e4p";
+const char LAPP_ASPEN[]						= "mod:Prototypes/Vehicles/03 LA Police/lapp_aspen.e4p";
+const char LAPP_FURY78[]					= "mod:Prototypes/Vehicles/03 LA Police/lapp_fury78.e4p";
+const char LASD_CAPRICE87[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice87.e4p";
+const char LASD_CAPRICE89[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice89.e4p";
+const char LASD_CAPRICE86[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice86.e4p";
+const char LASD_CAPRICE91[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice91.e4p";
+const char LASD_CAPRICE92[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice92.e4p";
+const char LASD_CAPRICE92_ALT1[]			= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice92_alt1.e4p";
+const char LASD_CAPRICE93[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice93.e4p";
+const char LASD_CAPRICE93_ALT1[]			= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice93_alt1.e4p";
+const char LASD_CAPRICE94[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice94.e4p";
+const char LASD_CAPRICE94_ALT1[]			= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice94_alt1.e4p";
+const char LASD_CAPRICE[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_caprice.e4p";
+const char LASD_LTD84[]						= "mod:Prototypes/Vehicles/03 LA Police/lasd_ltd84.e4p";
+const char LASD_LTD86[]						= "mod:Prototypes/Vehicles/03 LA Police/lasd_ltd86.e4p";
+const char LASD_MALIBU83[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_malibu83.e4p";
+const char LASD_MALIBU82[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_malibu82.e4p";
+const char LASD_MALIBU80[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_malibu80.e4p";
+const char LASD_MALIBU79[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_malibu79.e4p";
+const char LASD_NOVA78[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_nova78.e4p";
+const char LASD_FURY76[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_fury76.e4p";
+const char LASD_VOLARE77[]					= "mod:Prototypes/Vehicles/03 LA Police/lasd_volare77.e4p";
+const char LASD_GRAN_FURY82[]				= "mod:Prototypes/Vehicles/03 LA Police/lasd_gran_fury.e4p";
+const char LASD_UMPC_CAPRICE91[]			= "mod:Prototypes/Vehicles/03 LA Police/lasd_umpc_caprice91.e4p";
+const char LASD_UMPC_MALIBU80[]				= "mod:Prototypes/Vehicles/03 LA Police/lasd_umpc_malibu80.e4p";
+const char LASD_SUV[]						= "mod:Prototypes/Vehicles/03 LA Police/suv_lasd.e4p";
+const char LASD_SUV2[]						= "mod:Prototypes/Vehicles/03 LA Police/suv_lasd2.e4p";
+const char LASD_VAN[]						= "mod:Prototypes/Vehicles/03 LA Police/lasd_van.e4p";
+const char LASD_VAN2[]						= "mod:Prototypes/Vehicles/03 LA Police/lasd_van2.e4p";
+const char CV_CHP[]							= "mod:Prototypes/Vehicles/03 LA Police/cv_chp.e4p";
+const char CV_CHP2[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_chp2.e4p";
+const char CV_CHP3[]						= "mod:Prototypes/Vehicles/03 LA Police/cv_chp3.e4p";
+const char CHP_CAPRICE[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_caprice.e4p";
+const char CHP_CAPRICE2[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_caprice2.e4p";
+const char CHP_CAPRICE3[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_caprice3.e4p";
+const char CHP_CAPRICE89[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_caprice89.e4p";
+const char CHP_CAPRICE88_ST[]				= "mod:Prototypes/Vehicles/03 LA Police/chp_caprice89_slicktop.e4p";
+const char CHP_IMPALA82[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_impala82.e4p";
+const char CHP_LTD91[]						= "mod:Prototypes/Vehicles/03 LA Police/chp_ltd.e4p";
+const char CHP_LTD89_ST[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_ltd_slicktop.e4p";
+const char CHP_LTD84[]						= "mod:Prototypes/Vehicles/03 LA Police/chp_ltd84.e4p";
+const char CHP_DIPLOMAT[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_diplomat.e4p";
+const char CHP_DIPLOMAT2[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_diplomat2.e4p";
+const char CHP_REGIS[]						= "mod:Prototypes/Vehicles/03 LA Police/chp_st_regis.e4p";
+const char CHP_MONACO74[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_monaco74.e4p";
+const char CHP_MONACO78[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_monaco.e4p";
+const char CHP_CORONET[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_coronet.e4p";
+const char CHP_MUSTANG[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_mustang.e4p";
+const char CHP_MUSTANG2[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_mustang2.e4p";
+const char CHP_MUSTANG82[]					= "mod:Prototypes/Vehicles/03 LA Police/chp_mustang82.e4p";
+
+const char ENGINEERS_VAN[]					= "mod:Prototypes/Vehicles/03 LA Police/engineer_vehicle.e4p";
+const char ENGINEERS_TRUCK[]				= "mod:Prototypes/Vehicles/03 LA Police/engineer_vehicle2.e4p";
+
+// OldMedicalCar begin
+
+const char OMC_WAGON_LAFD[]              = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_lafd.e4p";
+
+const char OMC_WAGON_HARBOR[]            = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_harbor.e4p";
+
+const char OMC_WAGON_CROWN[]             = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_crown.e4p";
+
+const char OMC_WAGON_FIRE[]              = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_fire.e4p";
+
+const char OMC_GAZ_1977[]                = "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz2403_1977.e4p";
+
+const char OMC_GAZ_80S[]                 = "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz2403_80s.e4p";
+
+const char OMC_WAGON_LAFD_HT[]           = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_lafd_ht.e4p";
+const char OMC_WAGON_LAFD_PT[]           = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_lafd_pt.e4p";
+const char OMC_VWT1[]                    = "mod:Prototypes/Vehicles/OldMedicalCar/omc_vwt1.e4p";
+const char OMC_VWT1_PT[]                 = "mod:Prototypes/Vehicles/OldMedicalCar/omc_vwt1_pt.e4p";
+// OldMedicalCar end
+
+// OldMedicalCar v167 begin
+const char OMC67_OMC_TRAUMA76_CITY[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_trauma76_city.e4p";
+const char OMC67_TRAUMA76_FD[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_trauma76_fd.e4p";
+const char OMC67_TRAUMA76_PRIVATE[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_trauma76_private.e4p";
+const char OMC67_TRAUMA76_HOSPITAL[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_trauma76_hospital.e4p";
+const char OMC67_OMC_TRAUMA76_CTY[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_trauma76_cty.e4p";
+const char OMC67_TRAUMA76_COUNTY_SHERIFF_RESCUE[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_trauma76_county_sheriff_rescue.e4p";
+const char OMC67_OMC_REANIMOBIL[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_reanimobil.e4p";
+const char OMC67_RAF977_PROVINCIAL[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_raf977_provincial.e4p";
+const char OMC67_RAF_REANIMOBIL[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_raf_reanimobil.e4p";
+const char OMC67_OMC_UAZ452_03[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_uaz452_03.e4p";
+const char OMC67_OMC_UAZ452_ARMY[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_uaz452_army.e4p";
+const char OMC67_OMC_VAZ2102_03[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_vaz2102_03.e4p";
+const char OMC67_OMC_VAZ2102_RURAL[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_vaz2102_rural.e4p";
+const char OMC67_VAZ_HOUSECALL_CRB[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_housecall_crb.e4p";
+const char OMC67_VAZ_HOUSECALL_PLAIN[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_housecall_plain.e4p";
+const char OMC67_VAZ_KTW_SANITARNY[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_ktw_sanitarny.e4p";
+const char OMC67_OMC_LADA1300[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_lada1300.e4p";
+const char OMC67_OMC_P13_RURAL[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_p13_rural.e4p";
+const char OMC67_VAZ_HOUSECALL_YU[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_housecall_yu.e4p";
+const char OMC67_VAZ_KTW_YU[] = "mod:Prototypes/Vehicles/OldMedicalCar/g67_vaz_ktw_yu.e4p";
+const char OMC67_OMC_W115_FW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w115_fw.e4p";
+const char OMC67_OMC_W115_HD[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w115_hd.e4p";
+const char OMC67_OMC_W123_FW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w123_fw.e4p";
+const char OMC67_OMC_W123_HD[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w123_hd.e4p";
+const char OMC67_OMC_NEF_FW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_nef_fw.e4p";
+const char OMC67_OMC_NEF_KL[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_nef_kl.e4p";
+const char OMC67_OMC_NAW7_T2[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw7_t2.e4p";
+const char OMC67_OMC_NAW_L409[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_naw_l409.e4p";
+const char OMC67_OMC_RTW_T2[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_rtw_t2.e4p";
+const char OMC67_OMC_L408_RTW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_l408_rtw.e4p";
+const char OMC67_OMC_LR109_WEST[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_lr109_west.e4p";
+const char OMC67_OMC_LR109_MTN[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_lr109_mtn.e4p";
+const char OMC67_OMC_WC54[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wc54.e4p";
+const char OMC67_OMC_WC54_WINTER[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wc54_winter.e4p";
+const char OMC67_OMC_M170_RESCUE[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_m170_rescue.e4p";
+const char OMC67_OMC_M170_ARMY[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_m170_army.e4p";
+const char OMC67_OMC_M43_RESCUE[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_m43_rescue.e4p";
+const char OMC67_OMC_M43_ARMY[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_m43_army.e4p";
+const char OMC67_OMC_W300_RESCUE[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_w300_rescue.e4p";
+const char OMC67_OMC_V231[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v231.e4p";
+const char OMC67_OMC_CARRYALL_1964[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_carryall_1964.e4p";
+const char OMC67_OMC_V228[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v228.e4p";
+const char OMC67_OMC_WAGON_1959[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_wagon_1959.e4p";
+const char OMC67_OMC_V227[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v227.e4p";
+const char OMC67_OMC_PATROL_COMBO_1962[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_patrol_combo_1962.e4p";
+const char OMC67_OMC_V229[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v229.e4p";
+const char OMC67_OMC_HT41[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_ht41.e4p";
+const char OMC67_OMC_V226[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v226.e4p";
+const char OMC67_OMC_SD46_AMBULANCE[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_sd46_ambulance.e4p";
+const char OMC67_OMC_V230[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_v230.e4p";
+const char OMC67_OMC_OPEL_BLITZ_RTW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_opel_blitz_rtw.e4p";
+const char OMC67_OMC_OPEL_BLITZ_RTW_FW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_opel_blitz_rtw_fw.e4p";
+const char OMC67_OMC_OPEL_BLITZ_RTW_RD[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_opel_blitz_rtw_rd.e4p";
+const char OMC67_OMC_FORD_TRANSIT_RTW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_ford_transit_rtw.e4p";
+const char OMC67_OMC_FORD_TRANSIT_RTW_FW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_ford_transit_rtw_fw.e4p";
+const char OMC67_OMC_FORD_TRANSIT_RTW_RD[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_ford_transit_rtw_rd.e4p";
+const char OMC67_OMC_BREMER_208_RTW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_bremer_208_rtw.e4p";
+const char OMC67_OMC_BREMER_208_RTW_FW[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_bremer_208_rtw_fw.e4p";
+const char OMC67_OMC_BREMER_208_RTW_KT[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_bremer_208_rtw_kt.e4p";
+const char OMC67_OMC_GAZ22B_1962[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz22b_1962.e4p";
+const char OMC67_OMC_GAZ22B_1962_NEO[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz22b_1962_neo.e4p";
+const char OMC67_OMC_GAZ22B_1962_MIL[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz22b_1962_mil.e4p";
+const char OMC67_OMC_CCFD_INVALID_COACH_60S[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_ccfd_invalid_coach_60s.e4p";
+const char OMC67_OMC_CCFD_INVALID_COACH_60S_MERCY[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_ccfd_invalid_coach_60s_mercy.e4p";
+const char OMC67_OMC_CCFD_INVALID_COACH_60S_CITY[] = "mod:Prototypes/Vehicles/OldMedicalCar/omc_ccfd_invalid_coach_60s_city.e4p";
+// OldMedicalCar v167 end
+object VcmdSwitchVariant : CommandScript
+{
+	VcmdSwitchVariant()
+	{
+		SetCursor("use");
+ 		SetGroupLeader(true);
+	}
+
+ 	bool CheckPossible(GameObject *Caller)
+ 	{
+ 		if (!Caller->IsValid())
+ 			return false;
+  		return true;
+ 	}
+
+ 	bool CheckTarget(GameObject *Caller, Actor *Target, int childID)
+ 	{		
+		if (!Caller->IsValid())
+			return false;
+		if (Game::IsMission())
+		{
+			Vehicle v(Caller);
+			SetRestrictions(RESTRICT_SELFEXECUTE);
+			SetPriority(-150);
+			if (Caller->GetID() != Target->GetID())
+				return false;
+			return isSwitchPossible(&v);
+		}
+		else
+		{
+			Vehicle v(Target);
+			SetDeselectCaller(false);
+			SetSelfClickActivation(true);
+			SetHighlightingEnabled(true);
+			SetPriority(15);
+			SetValidTargets(ACTOR_VEHICLE);
+			SetRestrictions(RESTRICT_NOTDESTROYED | RESTRICT_NOTBURNING);
+			if (Caller->GetID() == Target->GetID())
+				return false;
+			return isSwitchPossible(&v);
+		}
+ 	}
+
+	void PushActions(GameObject *Caller, Actor *Target, int childID)
+	{
+		if (childID == 0)
+		{
+			if (Game::IsMission())		Vehicle v(Caller);
+			else						Vehicle v(Target);
+			char *newProto = NULL;
+			// OldMedicalCar v167 begin
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_TRAUMA76_CITY) == 0)
+				newProto = OMC67_TRAUMA76_FD;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_TRAUMA76_FD) == 0)
+				newProto = OMC67_TRAUMA76_PRIVATE;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_TRAUMA76_PRIVATE) == 0)
+				newProto = OMC67_TRAUMA76_HOSPITAL;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_TRAUMA76_HOSPITAL) == 0)
+				newProto = OMC67_OMC_TRAUMA76_CTY;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_TRAUMA76_CTY) == 0)
+				newProto = OMC67_TRAUMA76_COUNTY_SHERIFF_RESCUE;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_TRAUMA76_COUNTY_SHERIFF_RESCUE) == 0)
+				newProto = OMC67_OMC_TRAUMA76_CITY;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_REANIMOBIL) == 0)
+				newProto = OMC67_RAF977_PROVINCIAL;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_RAF977_PROVINCIAL) == 0)
+				newProto = OMC67_RAF_REANIMOBIL;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_RAF_REANIMOBIL) == 0)
+				newProto = OMC67_OMC_REANIMOBIL;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_UAZ452_03) == 0)
+				newProto = OMC67_OMC_UAZ452_ARMY;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_UAZ452_ARMY) == 0)
+				newProto = OMC67_OMC_UAZ452_03;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_VAZ2102_03) == 0)
+				newProto = OMC67_OMC_LADA1300;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_VAZ2102_RURAL) == 0)
+				newProto = OMC67_VAZ_HOUSECALL_CRB;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_VAZ_HOUSECALL_CRB) == 0)
+				newProto = OMC67_VAZ_HOUSECALL_PLAIN;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_VAZ_HOUSECALL_PLAIN) == 0)
+				newProto = OMC67_OMC_P13_RURAL;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_VAZ_KTW_SANITARNY) == 0)
+				newProto = OMC67_OMC_LADA1300;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_LADA1300) == 0)
+				newProto = OMC67_OMC_VAZ2102_03;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_P13_RURAL) == 0)
+				newProto = OMC67_VAZ_HOUSECALL_YU;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_VAZ_HOUSECALL_YU) == 0)
+				newProto = OMC67_OMC_VAZ2102_RURAL;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_VAZ_KTW_YU) == 0)
+				newProto = OMC67_OMC_VAZ2102_03;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_W115_FW) == 0)
+				newProto = OMC67_OMC_W115_HD;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_W115_HD) == 0)
+				newProto = OMC67_OMC_W115_FW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_W123_FW) == 0)
+				newProto = OMC67_OMC_W123_HD;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_W123_HD) == 0)
+				newProto = OMC67_OMC_W123_FW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_NEF_FW) == 0)
+				newProto = OMC67_OMC_NEF_KL;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_NEF_KL) == 0)
+				newProto = OMC67_OMC_NEF_FW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_NAW7_T2) == 0)
+				newProto = OMC67_OMC_NAW_L409;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_NAW_L409) == 0)
+				newProto = OMC67_OMC_NAW7_T2;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_RTW_T2) == 0)
+				newProto = OMC67_OMC_L408_RTW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_L408_RTW) == 0)
+				newProto = OMC67_OMC_RTW_T2;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_LR109_WEST) == 0)
+				newProto = OMC67_OMC_LR109_MTN;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_LR109_MTN) == 0)
+				newProto = OMC67_OMC_LR109_WEST;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_WC54) == 0)
+				newProto = OMC67_OMC_WC54_WINTER;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_WC54_WINTER) == 0)
+				newProto = OMC67_OMC_WC54;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_M170_RESCUE) == 0)
+				newProto = OMC67_OMC_M170_ARMY;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_M170_ARMY) == 0)
+				newProto = OMC67_OMC_M170_RESCUE;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_M43_RESCUE) == 0)
+				newProto = OMC67_OMC_M43_ARMY;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_M43_ARMY) == 0)
+				newProto = OMC67_OMC_M43_RESCUE;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_W300_RESCUE) == 0)
+				newProto = OMC67_OMC_V231;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_V231) == 0)
+				newProto = OMC67_OMC_W300_RESCUE;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_CARRYALL_1964) == 0)
+				newProto = OMC67_OMC_V228;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_V228) == 0)
+				newProto = OMC67_OMC_CARRYALL_1964;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_WAGON_1959) == 0)
+				newProto = OMC67_OMC_V227;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_V227) == 0)
+				newProto = OMC67_OMC_WAGON_1959;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_PATROL_COMBO_1962) == 0)
+				newProto = OMC67_OMC_V229;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_V229) == 0)
+				newProto = OMC67_OMC_PATROL_COMBO_1962;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_HT41) == 0)
+				newProto = OMC67_OMC_V226;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_V226) == 0)
+				newProto = OMC67_OMC_HT41;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_SD46_AMBULANCE) == 0)
+				newProto = OMC67_OMC_V230;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_V230) == 0)
+				newProto = OMC67_OMC_SD46_AMBULANCE;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_OPEL_BLITZ_RTW) == 0)
+				newProto = OMC67_OMC_OPEL_BLITZ_RTW_FW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_OPEL_BLITZ_RTW_FW) == 0)
+				newProto = OMC67_OMC_OPEL_BLITZ_RTW_RD;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_OPEL_BLITZ_RTW_RD) == 0)
+				newProto = OMC67_OMC_OPEL_BLITZ_RTW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_FORD_TRANSIT_RTW) == 0)
+				newProto = OMC67_OMC_FORD_TRANSIT_RTW_FW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_FORD_TRANSIT_RTW_FW) == 0)
+				newProto = OMC67_OMC_FORD_TRANSIT_RTW_RD;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_FORD_TRANSIT_RTW_RD) == 0)
+				newProto = OMC67_OMC_FORD_TRANSIT_RTW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_BREMER_208_RTW) == 0)
+				newProto = OMC67_OMC_BREMER_208_RTW_FW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_BREMER_208_RTW_FW) == 0)
+				newProto = OMC67_OMC_BREMER_208_RTW_KT;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_BREMER_208_RTW_KT) == 0)
+				newProto = OMC67_OMC_BREMER_208_RTW;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_GAZ22B_1962) == 0)
+				newProto = OMC67_OMC_GAZ22B_1962_NEO;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_GAZ22B_1962_NEO) == 0)
+				newProto = OMC67_OMC_GAZ22B_1962_MIL;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_GAZ22B_1962_MIL) == 0)
+				newProto = OMC67_OMC_GAZ22B_1962;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_CCFD_INVALID_COACH_60S) == 0)
+				newProto = OMC67_OMC_CCFD_INVALID_COACH_60S_MERCY;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_CCFD_INVALID_COACH_60S_MERCY) == 0)
+				newProto = OMC67_OMC_CCFD_INVALID_COACH_60S_CITY;
+			if (StrCompare(v.GetPrototypeFileName(), OMC67_OMC_CCFD_INVALID_COACH_60S_CITY) == 0)
+				newProto = OMC67_OMC_CCFD_INVALID_COACH_60S;
+			// OldMedicalCar v167 end
+			// OldMedicalCar begin
+			if (StrCompare(v.GetPrototypeFileName(), OMC_WAGON_HARBOR) == 0)
+				newProto = OMC_WAGON_CROWN;
+			else if (StrCompare(v.GetPrototypeFileName(), OMC_WAGON_CROWN) == 0)
+				newProto = OMC_WAGON_HARBOR;
+			else if (StrCompare(v.GetPrototypeFileName(), OMC_GAZ_1977) == 0)
+				newProto = OMC_GAZ_80S;
+			else if (StrCompare(v.GetPrototypeFileName(), OMC_GAZ_80S) == 0)
+				newProto = OMC_GAZ_1977;
+			else if (StrCompare(v.GetPrototypeFileName(), OMC_WAGON_LAFD) == 0)
+				newProto = OMC_WAGON_LAFD_HT;
+			else if (StrCompare(v.GetPrototypeFileName(), OMC_WAGON_LAFD_HT) == 0)
+				newProto = OMC_WAGON_LAFD;
+			else if (StrCompare(v.GetPrototypeFileName(), OMC_WAGON_LAFD_PT) == 0)
+				newProto = OMC_WAGON_LAFD;
+			else if (StrCompare(v.GetPrototypeFileName(), OMC_VWT1) == 0)
+				newProto = NULL;
+			else if (StrCompare(v.GetPrototypeFileName(), OMC_VWT1_PT) == 0)
+				newProto = OMC_VWT1;
+			// OldMedicalCar end
+			if (v.IsFirefighter())
+			{
+				if (v.GetVehicleType() == VT_FIREFIGHTERS_RW)
+				{
+					/* LAFD Chief Vehicles*/
+					if (StrCompare(v.GetPrototypeFileName(), OBJ_BATTALION) == 0)
+						newProto = OBJ_BATTALION2;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_BATTALION2) == 0)
+						newProto = OBJ_BATTALION3;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_BATTALION3) == 0)
+						newProto = OBJ_BATTALION4;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_BATTALION4) == 0)		//swapped order for chronological order
+						newProto = OBJ_BATTALION6;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_BATTALION6) == 0)
+						newProto = OBJ_BATTALION5;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_BATTALION5) == 0)
+						newProto = OBJ_BATTALION7;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_BATTALION7) == 0)
+						newProto = OBJ_BATTALION;
+					/* County FD Squads */
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_HES) == 0)
+						newProto = OBJ_HES2;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_HES2) == 0)
+						newProto = OBJ_HES3;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_HES3) == 0)
+						newProto = OBJ_HES;
+					/* LAFD Tillers */
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_TILLER) == 0)
+						newProto = OBJ_TILLER4;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_TILLER4) == 0)
+						newProto = OBJ_TILLER2;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_TILLER2) == 0)
+						newProto = OBJ_TILLER3;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_TILLER3) == 0)
+						newProto = OBJ_TILLER;
+				}
+				else if (v.GetVehicleType() == VT_FIREFIGHTERS_GTF)
+				{
+					/* LAFD Main Engines 90s*/
+					if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE01) == 0)
+						newProto = OBJ_ENGINE03;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE03) == 0)
+						newProto = OBJ_ENGINE10;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE10) == 0)
+						newProto = OBJ_ENGINE08;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE08) == 0)
+						newProto = OBJ_ENGINE05;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE05) == 0)
+						newProto = OBJ_ENGINE06;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE06) == 0)
+						newProto = OBJ_ENGINE07;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE07) == 0)
+						newProto = OBJ_ENGINE01;
+
+					/* LAFD 200 Series Engines 90s*/
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE02) == 0)
+						newProto = OBJ_ENGINE11;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE11) == 0)
+						newProto = OBJ_ENGINE09;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE09) == 0)
+						newProto = OBJ_ENGINE04;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE04) == 0)
+						newProto = OBJ_ENGINE02;
+
+					/* LAFD Crown Firecoach*/
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_CROWN01) == 0)
+						newProto = OBJ_ENGINE_CROWN02;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_CROWN02) == 0)
+						newProto = OBJ_ENGINE_CROWN03;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_CROWN03) == 0)
+						newProto = OBJ_ENGINE_CROWN01;
+
+					/* LAFD Crown Vintage Seagraves*/
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_SEAGRAVE01) == 0)
+						newProto = OBJ_ENGINE_SEAGRAVE02;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_ENGINE_SEAGRAVE02) == 0)
+						newProto = OBJ_ENGINE_SEAGRAVE01;
+				}
+				else if (v.GetVehicleType() == VT_FIREFIGHTERS_DEKONP)
+				{
+					if (StrCompare(v.GetPrototypeFileName(), OBJ_HAZMATSQUAD) == 0)
+						newProto = OBJ_HAZMATSQUAD2;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_HAZMATSQUAD2) == 0)
+						newProto = OBJ_HAZMATSQUAD;
+				}
+			}
+			else if (v.IsAmbulance())
+			{
+				if (v.GetVehicleType() == VT_AMBULANCE_NEF)
+				{
+					if (StrCompare(v.GetPrototypeFileName(), CV_EMS) == 0)
+						newProto = CV_EMS2;
+					else if (StrCompare(v.GetPrototypeFileName(), CV_EMS2) == 0)
+						newProto = CV_EMS3;
+					else if (StrCompare(v.GetPrototypeFileName(), CV_EMS3) == 0)
+						newProto = FURY76_EMS;
+					else if (StrCompare(v.GetPrototypeFileName(), FURY76_EMS) == 0)
+						newProto = CATALINA_EMS;
+					else if (StrCompare(v.GetPrototypeFileName(), CATALINA_EMS) == 0)
+						newProto = MERCURY_EMS;
+					else if (StrCompare(v.GetPrototypeFileName(), MERCURY_EMS) == 0)
+						newProto = CV_EMS;
+				}
+				else if (v.GetVehicleType() == VT_AMBULANCE_RTW)
+				{
+					/* LAFD ALS RA's */
+					if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE02) == 0)
+						newProto = OBJ_AMBULANCE03;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE03) == 0)
+						newProto = OBJ_AMBULANCE04;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE04) == 0)
+						newProto = OBJ_AMBULANCE04_ALT1;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE04_ALT1) == 0)
+						newProto = OBJ_AMBULANCE01_ALS1;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE01_ALS1) == 0)
+						newProto = OBJ_AMBULANCE05_ALS1;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE05_ALS1) == 0)
+						newProto = OBJ_AMBULANCE06_ALS1;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS1) == 0)
+						newProto = OBJ_AMBULANCE06_ALS2;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS2) == 0)
+						newProto = OBJ_AMBULANCE06_ALS3;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS3) == 0)
+						newProto = OBJ_AMBULANCE06_ALS4;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS4) == 0)
+						newProto = OBJ_AMBULANCE06_ALS5;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_ALS5) == 0)
+						newProto = OBJ_AMBULANCE07_ALS1;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_ALS1) == 0)
+						newProto = OBJ_AMBULANCE07_ALS2;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_ALS2) == 0)
+						newProto = OBJ_AMBULANCE07_ALS3;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_ALS3) == 0)
+						newProto = OBJ_AMBULANCE02;
+
+					/* LAFD BLS RA's */
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE01) == 0)
+						newProto = OBJ_AMBULANCE05;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE05) == 0)
+						newProto = OBJ_AMBULANCE07_BLS1;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_BLS1) == 0)
+						newProto = OBJ_AMBULANCE07_BLS2;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE07_BLS2) == 0)
+						newProto = OBJ_AMBULANCE06_BLS1;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_BLS1) == 0)
+						newProto = OBJ_AMBULANCE06_BLS2;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE06_BLS2) == 0)
+						newProto = OBJ_AMBULANCE08_BLS1;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE08_BLS1) == 0)
+						newProto = OBJ_AMBULANCE08_BLS2;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_AMBULANCE08_BLS2) == 0)
+						newProto = OBJ_AMBULANCE01;
+
+					/* Private EMS Ambulances */
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_PRIVATE_AMBULANCE01) == 0)
+						newProto = OBJ_PRIVATE_AMBULANCE02;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_PRIVATE_AMBULANCE02) == 0)
+						newProto = OBJ_PRIVATE_AMBULANCE03;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_PRIVATE_AMBULANCE03) == 0)
+						newProto = OBJ_PRIVATE_AMBULANCE04;
+					else if (StrCompare(v.GetPrototypeFileName(), OBJ_PRIVATE_AMBULANCE04) == 0)
+						newProto = OBJ_PRIVATE_AMBULANCE01;
+				}
+				else if (v.GetVehicleType() == VT_AMBULANCE_ITW)
+				{
+					if (StrCompare(v.GetPrototypeFileName(), CORONERS_VAN) == 0)
+						newProto = CORONERS_VAN3;
+					else if (StrCompare(v.GetPrototypeFileName(), CORONERS_VAN3) == 0)
+						newProto = CORONERS_VAN2;
+					else if (StrCompare(v.GetPrototypeFileName(), CORONERS_VAN2) == 0)
+						newProto = CORONERS_VAN4;
+					else if (StrCompare(v.GetPrototypeFileName(), CORONERS_VAN4) == 0)
+						newProto = CORONERS_VAN;
+				}
+			}
+			else if (v.IsPolice())
+			{
+				if (v.GetVehicleType() == VT_POLICE_STW)
+				{
+					/* LAPD CVPIs */
+					if (StrCompare(v.GetPrototypeFileName(), CV_LAPD) == 0)
+						newProto = CV_LAPD2;
+					else if (StrCompare(v.GetPrototypeFileName(), CV_LAPD2) == 0)
+						newProto = CV_LAPD3;
+					else if (StrCompare(v.GetPrototypeFileName(), CV_LAPD3) == 0)
+						newProto = CV_LAPD;
+					/* LAPD Slicktop 90s */
+					else if (StrCompare(v.GetPrototypeFileName(), CV_LAPD_SLICKTOP) == 0)
+						newProto = LAPD_CAPRICE_SLICKTOP;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE_SLICKTOP) == 0)
+						newProto = LAPD_CAPRICE94_SLICKTOP;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE94_SLICKTOP) == 0)
+						newProto = LAPD_LTD_SLICKTOP;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_LTD_SLICKTOP) == 0)
+						newProto = LAPD_GRAN_FURY_SLICKTOP;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_GRAN_FURY_SLICKTOP) == 0)
+						newProto = CV_LAPD_SLICKTOP;
+					/* LAPD Caprice 93-96 */
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE) == 0)
+						newProto = LAPD_CAPRICE94;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE94) == 0)
+						newProto = LAPD_CAPRICE2;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE2) == 0)
+						newProto = LAPD_CAPRICE94T;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE94T) == 0)
+						newProto = LAPD_CAPRICE;
+					/* LAPD Caprice 86-90 */
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE90) == 0)
+						newProto = LAPD_CAPRICE89;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE89) == 0)
+						newProto = LAPD_CAPRICE86;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE86) == 0)
+						newProto = LAPD_IMPALA82;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_IMPALA82) == 0)		
+						newProto = LAPD_CAPRICE90;
+					/* LAPD Plymouths */
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_GRAN_FURY) == 0)
+						newProto = LAPD_FURY;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_FURY) == 0)
+						newProto = LAPD_FURY2;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_FURY2) == 0)
+						newProto = LAPD_GRAN_FURY;
+					/* LAPD Ford LTD + Fairmont 80-91 */
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_LTD91) == 0)
+						newProto = LAPD_LTD88;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_LTD88) == 0)
+						newProto = LAPD_LTD85;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_LTD85) == 0)
+						newProto = LAPD_LTD83;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_LTD83) == 0)
+						newProto = LAPD_FAIRMONT;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_FAIRMONT) == 0)
+						newProto = LAPD_LTD91;
+					/* LAPD K9 Units */
+					else if (StrCompare(v.GetPrototypeFileName(), CV_LAPD_K9) == 0)
+						newProto = LAPD_CAPRICE94_K9;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE94_K9) == 0)
+						newProto = LAPD_CAPRICE89_K9;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_CAPRICE89_K9) == 0)
+						newProto = LAPD_K9_LTD85;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_K9_LTD85) == 0)
+						newProto = LAPD_K9_FAIRMONT;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_K9_FAIRMONT) == 0)
+						newProto = CV_LAPD_K9;
+					/* LAPD Motorcycles */
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_MOTORCYCLE) == 0)
+						newProto = LAPD_MOTORCYCLE2;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_MOTORCYCLE2) == 0)
+						newProto = LAPD_MOTORCYCLE;
+				}
+				else if (v.GetVehicleType() == VT_POLICE_SW)
+				{
+					/* LAPD Unmarked P71s */
+					if (StrCompare(v.GetPrototypeFileName(), CV_UMPC) == 0)
+						newProto = CV_UMPC2;
+					else if (StrCompare(v.GetPrototypeFileName(), CV_UMPC2) == 0)
+						newProto = LAPD_UMPC_LTD91;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_LTD91) == 0)
+						newProto = LAPD_UMPC_LTD83;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_LTD83) == 0)
+						newProto = LAPD_UMPC_FAIRMONT;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_FAIRMONT) == 0)
+						newProto = LAPD_UMPC_CAPRICE;
+					/* LAPD Unmarked 9C1s */
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_CAPRICE) == 0)
+						newProto = LAPD_UMPC_CAPRICE88;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_CAPRICE88) == 0)
+						newProto = LAPD_UMPC_CAPRICE86;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_CAPRICE86) == 0)
+						newProto = LAPD_UMPC_IMPALA82;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_IMPALA82) == 0)
+						newProto = LAPD_UMPC_GRAN_FURY;
+					/* LAPD Unmarked Plymouths */
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_GRAN_FURY) == 0)
+						newProto = LAPD_UMPC_FURY;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_FURY) == 0)
+						newProto = LAPD_UMPC_FURY2;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_UMPC_FURY2) == 0)
+						newProto = CV_UMPC;
+					/* LAPD SWAT Units */
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_SWAT_SUV) == 0)
+						newProto = LAPD_SWAT_SUV2;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_SWAT_SUV2) == 0)
+						newProto = LAPD_SWAT_VAN;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_SWAT_VAN) == 0)
+						newProto = LAPD_SWAT_SUV;
+				}
+				else if (v.GetVehicleType() == VT_POLICE_MTW)
+				{
+					/* LAPD SUVs */
+					if (StrCompare(v.GetPrototypeFileName(), LAPD_SUV) == 0)
+						newProto = LAPD_SUV4;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_SUV4) == 0)
+						newProto = LAPD_SUV5;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_SUV5) == 0)
+						newProto = LAPD_SUV2;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_SUV2) == 0)
+						newProto = LAPD_SUV3;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_SUV3) == 0)
+						newProto = LAPD_SUV6;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_SUV6) == 0)
+						newProto = LAPD_WAGON;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPD_WAGON) == 0)
+						newProto = LAPD_SUV;
+
+					/* LAPD Bomb Squad */
+					else if (StrCompare(v.GetPrototypeFileName(), SUV_BOMB_SQUAD) == 0)
+						newProto = SUV_BOMB_SQUAD2;
+					else if (StrCompare(v.GetPrototypeFileName(), SUV_BOMB_SQUAD2) == 0)
+						newProto = SUV_BOMB_SQUAD;
+					/* LA Airport Units*/
+					else if (StrCompare(v.GetPrototypeFileName(), CV_LAAP) == 0)
+						newProto = CV_LAAP2;
+					else if (StrCompare(v.GetPrototypeFileName(), CV_LAAP2) == 0)
+						newProto = CV_LAAP3;
+					else if (StrCompare(v.GetPrototypeFileName(), CV_LAAP3) == 0)
+						newProto = LAAP_CAPRICE89;
+					else if (StrCompare(v.GetPrototypeFileName(), LAAP_CAPRICE89) == 0)
+						newProto = LAAP_CAPRICE86;
+					else if (StrCompare(v.GetPrototypeFileName(), LAAP_CAPRICE86) == 0)
+						newProto = LAAP_LEBARON;
+					else if (StrCompare(v.GetPrototypeFileName(), LAAP_LEBARON) == 0)
+						newProto = LAAP_MALIBU79;
+					else if (StrCompare(v.GetPrototypeFileName(), LAAP_MALIBU79) == 0)
+						newProto = LAAP_NOVA;
+					else if (StrCompare(v.GetPrototypeFileName(), LAAP_NOVA) == 0)
+						newProto = LAAP_MAVERICK;
+					else if (StrCompare(v.GetPrototypeFileName(), LAAP_MAVERICK) == 0)
+						newProto = CV_LAAP;
+					/* LA Port Units*/
+					else if (StrCompare(v.GetPrototypeFileName(), CV_LAPP) == 0)
+						newProto = LAPP_CAPRICE;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPP_CAPRICE) == 0)
+						newProto = LAPP_LTD88;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPP_LTD88) == 0)
+						newProto = LAPP_LTD83;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPP_LTD83) == 0)
+						newProto = LAPP_GRAN_FURY;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPP_GRAN_FURY) == 0)		
+						newProto = LAPP_ASPEN;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPP_ASPEN) == 0)	
+						newProto = LAPP_FURY78;
+					else if (StrCompare(v.GetPrototypeFileName(), LAPP_FURY78) == 0)	
+						newProto = CV_LAPP;
+					/* LASD Caprices 86-90 */
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE89) == 0)
+						newProto = LASD_CAPRICE87;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE87) == 0)
+						newProto = LASD_CAPRICE86;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE86) == 0)
+						newProto = LASD_CAPRICE89;
+					/* LASD Caprices 91-96 */
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE91) == 0)
+						newProto = LASD_CAPRICE92;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE92) == 0)
+						newProto = LASD_CAPRICE92_ALT1;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE92_ALT1) == 0)
+						newProto = LASD_CAPRICE93;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE93) == 0)
+						newProto = LASD_CAPRICE93_ALT1;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE93_ALT1) == 0)
+						newProto = LASD_CAPRICE94;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE94) == 0)
+						newProto = LASD_CAPRICE94_ALT1;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE94_ALT1) == 0)
+						newProto = LASD_CAPRICE;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_CAPRICE) == 0)
+						newProto = LASD_UMPC_CAPRICE91;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_UMPC_CAPRICE91) == 0)
+						newProto = LASD_CAPRICE91;
+					/* LASD Fox LTD Sedans 84-86*/
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_LTD84) == 0)
+						newProto = LASD_LTD86;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_LTD86) == 0)
+						newProto = LASD_LTD84;
+					/* LASD Chevys 78-83*/
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_MALIBU83) == 0)
+						newProto = LASD_MALIBU82;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_MALIBU82) == 0)
+						newProto = LASD_MALIBU80;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_MALIBU80) == 0)
+						newProto = LASD_MALIBU79;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_MALIBU79) == 0)
+						newProto = LASD_NOVA78;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_NOVA78) == 0)
+						newProto = LASD_UMPC_MALIBU80;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_UMPC_MALIBU80) == 0)
+						newProto = LASD_MALIBU83;
+					/* LASD Plymouths */
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_GRAN_FURY82) == 0)
+						newProto = LASD_VOLARE77;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_VOLARE77) == 0)
+						newProto = LASD_FURY76;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_FURY76) == 0)
+						newProto = LASD_GRAN_FURY82;
+					/* LASD SUVs*/
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_SUV) == 0)
+						newProto = LASD_SUV2;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_SUV2) == 0)
+						newProto = LASD_SUV;
+					/* LASD Transport Vans */
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_VAN) == 0)
+						newProto = LASD_VAN2;
+					else if (StrCompare(v.GetPrototypeFileName(), LASD_VAN2) == 0)
+						newProto = LASD_VAN;
+					/* CHP CVPIs*/
+					else if (StrCompare(v.GetPrototypeFileName(), CV_CHP) == 0)
+						newProto = CV_CHP2;
+					else if (StrCompare(v.GetPrototypeFileName(), CV_CHP2) == 0)
+						newProto = CV_CHP3;
+					else if (StrCompare(v.GetPrototypeFileName(), CV_CHP3) == 0)
+						newProto = CV_CHP;
+					/* CHP Caprices 94-96 */
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_CAPRICE) == 0)
+						newProto = CHP_CAPRICE2;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_CAPRICE2) == 0)
+						newProto = CHP_CAPRICE3;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_CAPRICE3) == 0)
+						newProto = CHP_CAPRICE;
+					/* CHP Box Caprice and Impala */
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_CAPRICE89) == 0)
+						newProto = CHP_CAPRICE88_ST;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_CAPRICE88_ST) == 0)
+						newProto = CHP_IMPALA82;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_IMPALA82) == 0)
+						newProto = CHP_CAPRICE89;
+					/* CHP Ford LTD's */
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_LTD91) == 0)
+						newProto = CHP_LTD89_ST;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_LTD89_ST) == 0)
+						newProto = CHP_LTD84;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_LTD84) == 0)
+						newProto = CHP_LTD91;
+					/* CHP Plymouths */
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_REGIS) == 0)
+						newProto = CHP_MONACO78;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_MONACO78) == 0)
+						newProto = CHP_CORONET;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_CORONET) == 0)
+						newProto = CHP_MONACO74;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_MONACO74) == 0)
+						newProto = CHP_REGIS;
+					/* CHP Diplomats */
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_DIPLOMAT) == 0)
+						newProto = CHP_DIPLOMAT2;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_DIPLOMAT2) == 0)
+						newProto = CHP_DIPLOMAT;
+					/* CHP SSP Mustangs */
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_MUSTANG) == 0)
+						newProto = CHP_MUSTANG2;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_MUSTANG2) == 0)
+						newProto = CHP_MUSTANG82;
+					else if (StrCompare(v.GetPrototypeFileName(), CHP_MUSTANG82) == 0)
+						newProto = CHP_MUSTANG;
+				}
+			}
+			else if (v.IsThw())
+			{
+				if (v.GetVehicleType() == VT_THW_FGRI_EKW)
+				{
+					if (StrCompare(v.GetPrototypeFileName(), ENGINEERS_VAN) == 0)
+						newProto = ENGINEERS_TRUCK;
+					else if (StrCompare(v.GetPrototypeFileName(), ENGINEERS_TRUCK) == 0)
+						newProto = ENGINEERS_VAN;
+				}
+			}
+			if (v.HasCommand("VcmdDeinstallTiller"))
+			{	Game::ExecuteCommand("VcmdDeinstallTiller", &v, &v);	Mission::PlayHint("Tiller is installed and cannot be changed!");	return;		}
+			if (v.HasCommand("DummyIsTrailed"))
+				Game::ExecuteCommand("DummyTrailerGoHome", &v, &v);
+			if (v.HasCommand("DummyHasSiren"))								Game::ExecuteCommand("DummyDisableSiren", &v, &v);
+			if (v.HasCommand("VcmdDirectionalLightsOff"))					Game::ExecuteCommand("VcmdDirectionalLightsOff", &v, &v);
+			if (v.HasCommand("DummyFollow"))								v.RemoveCommand("DummyFollow");
+			if (v.HasCommand("DummyTillerGoHome"))							v.RemoveCommand("DummyTillerGoHome");
+			if (v.HasCommand("VcmdFloodLightsOff"))							Game::ExecuteCommand("VcmdFloodLightsOff", &v, &v);
+			if (v.HasObjectPath(NULL) || v.HasCommand("DummyPatrol"))		Game::ExecuteCommand("DummyPatrol", &v, &v);
+			if (v.HasCommand("VcmdWaterSupply"))
+			{
+				GameObjectList l1("WaterTankDummy");
+				for (int i=0; i<l1.GetNumObjects(); i++)
+				{
+					GameObject wtDummy = l1.GetObject(i);
+					if (wtDummy.GetUserData() == v.GetID())		wtDummy.PushActionDeleteOwner(ACTION_NEWLIST);
+				}
+			}
+			if (newProto != NULL)		changeVariant(&v, newProto, v.IsBlueLightEnabled(), v.HasCommand("DummyVehicleCalled"), v.GetUserData(), v.HasCommand("VcmdAutoSirenOn"));
+		}
+	}
+
+	bool isSwitchPossible(Vehicle v)
+	{
+		if (v.IsIdle())
+			return true;
+		else if (v.IsCurrentAction("EActionFindPath") || v.IsCurrentAction("EActionMove"))
+			return true;
+		if (!v.HasCommand("MoveTo") && !v.HasCommand("FlyTo"))
+			return false;	//cannot do this command on control panels, trailers and dummy vehicles
+		if (v.HasCommand("DummyDeckGunEnabled"))
+			return false;
+		if (v.HasCommand("VcmdDeinstallTiller") || v.HasCommand("DummySWATSUVCheck"))
+			return false;
+		if (v.GetVehicleType() == VT_FIREFIGHTERS_ASF || v.GetVehicleType() == VT_THW_FGRR_BKF)
+		{
+			GameObjectList ol = v.GetCarriedObjects();
+			if (ol.GetNumObjects() == 0)
+				return false;
+		}
+		return false;
+	}
+
+	void changeVariant(Vehicle v, const char *newProto, bool enableLights, bool vCalled, int userData, bool autoSiren)
+	{
+		bool motorcycleOff;
+		if (StrCompare(v.GetPrototypeFileName(), LAPD_MOTORCYCLE) == 0 ||
+		StrCompare(v.GetPrototypeFileName(), LAPD_MOTORCYCLE2) == 0)
+			motorcycleOff = !v.IsChildEnabled("rider");
+		v.ChangePrototype(newProto);
+		v.SetUserData(userData);		//important
+		if (v.IsCollidingWithVirtualObject("fs_squad01") || v.IsCollidingWithVirtualObject("fs_squad02") ||
+		v.IsCollidingWithVirtualObject("policestation_squad") || v.IsCollidingWithVirtualObject("policestation02_squad") ||
+		v.IsCollidingWithVirtualObject("policestation03_squad"))
+			v.EnableHeadLights(false);
+		if (v.HasCommand("VcmdInstallTiller") || v.HasCommand("VcmdInstallBoatTrailer"))
+			Game::ExecuteCommand("DummyIsTrailed", &v, &v);
+		if (!enableLights)
+		{	v.EnableBlueLights(false);		Game::ExecuteCommand("DummyRotatorOff", &v, &v);	}
+		else
+			v.EnableBlueLights(true);
+		if (vCalled)				v.AssignCommand("DummyVehicleCalled");
+		if (motorcycleOff)
+		{	v.SetChildEnabled("rider", false);		v.SetCommandable(false);	}
+		if (autoSiren)
+		{
+			v.RemoveCommand("VcmdAutoSirenOff");
+			v.AssignCommand("VcmdAutoSirenOn");
+		}
+		if (Game::IsMission())
+		{
+			if (v.HasCommand("MoveTo"))						v.AssignCommand("VcmdSwitchVariant");
+			if (v.HasCommand("VcmdToFireStation"))			v.RemoveCommand("VcmdToFireStation");
+			if (v.HasCommand("VcmdToHospital"))				v.RemoveCommand("VcmdToHospital");
+			if (v.HasCommand("VcmdToPoliceStation"))		v.RemoveCommand("VcmdToPoliceStation");
+			if (v.HasCommand("VcmdPatrol"))					v.RemoveCommand("VcmdPatrol");
+			if (v.HasCommand("VcmdPatrolAmbulance"))		v.RemoveCommand("VcmdPatrolAmbulance");
+			if (v.HasCommand("VcmdTrailer"))				v.RemoveCommand("VcmdTrailer");
+		}
+		if (StrCompare(v.GetPrototypeFileName(), LAPD_SWAT_VAN) == 0)
+			v.SetMaxPassengers(6);
+		v.PushActionExecuteCommand(ACTION_NEWLIST, "VcmdParkingMarkerMoveTo", &v, 3, false);
+	}
+};
