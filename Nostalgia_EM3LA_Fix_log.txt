@@ -1,4 +1,4 @@
-EM3LA fix V1.6.20 2026-12-17 16:22:25 PowerShell 5.1.22621.4391 mod E:\SteamLibrary\steamapps\common\EMERGENCY 4 Deluxe\Mods\Project Nostalgia EM3
+EM3LA fix V1.6.20 2026-12-17 19:44:39 PowerShell 5.1.22621.4391 mod E:\SteamLibrary\steamapps\common\EMERGENCY 4 Deluxe\Mods\Project Nostalgia EM3
 em3la_m01.e4m already ok: persons 93, table 534, entry points 4
 em3la_m02.e4m already ok: persons 183, table 612, entry points 4
 em3la_m03.e4m already ok: persons 23, table 335, entry points 4
@@ -82,3 +82,4 @@ after 1619: em3la_m17.e4m ok
 after 1619: em3la_m18.e4m ok
 after 1619: em3la_m19.e4m ok
 furniture V1.6.20: added 0, open houses added 0, already there 265, no model 0, errors 0, Data E:\SteamLibrary\steamapps\common\EMERGENCY 4 Deluxe\Data
+music V1.6.21: 0 pieces copied, 0 mission scripts, soundtracks.xml: em3la_1 .. em3la_20 added

@@ -495,6 +495,10 @@ const char OMC68_S133_0[] = "mod:Audio/FX/Sirens/omc_109_1_wc54_6v_fender.wav";
 const char OMC68_S133_1[] = "mod:Audio/FX/Sirens/omc_248_1_m43b1_cd_q1a_growl.wav";
 const char OMC68_S134_0[] = "mod:Audio/FX/Sirens/omc_109_1_wc54_6v_fender.wav";
 const char OMC68_S134_1[] = "mod:Audio/FX/Sirens/omc_248_1_m43b1_cd_q1a_growl.wav";
+const char OMC68_S135_0[] = "mod:Audio/FX/Sirens/omc_109_1_wc54_6v_fender.wav";
+const char OMC68_S135_1[] = "mod:Audio/FX/Sirens/omc_248_1_m43b1_cd_q1a_growl.wav";
+const char OMC68_S136_0[] = "mod:Audio/FX/Sirens/omc_109_1_wc54_6v_fender.wav";
+const char OMC68_S136_1[] = "mod:Audio/FX/Sirens/omc_248_1_m43b1_cd_q1a_growl.wav";
 // OldMedicalCar v168 siren end
 // OldMedicalCar siren end
 
@@ -797,6 +801,8 @@ object VcmdSiren : CommandScript
 			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_gaz22b_1962_mil.e4p") == 0) omcSirG = 132;
 			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_ccfd_invalid_coach_60s_mercy.e4p") == 0) omcSirG = 133;
 			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_ccfd_invalid_coach_60s_city.e4p") == 0) omcSirG = 134;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_light69.e4p") == 0) omcSirG = 135;
+			if (StrCompare(v.GetPrototypeFileName(), "mod:Prototypes/Vehicles/OldMedicalCar/omc_light69_dolphin.e4p") == 0) omcSirG = 136;
 			if (omcSirG == 101)
 			{
 				System::Log("OldMedicalCar siren v168 101");
@@ -1175,6 +1181,26 @@ object VcmdSiren : CommandScript
 					soundID = Audio::PlaySample3D(OMC68_S134_0, CarPos, true);
 				else if (omcPick134 == 1)
 					soundID = Audio::PlaySample3D(OMC68_S134_1, CarPos, true);
+			}
+			else
+			if (omcSirG == 135)
+			{
+				System::Log("OldMedicalCar siren v168 135");
+				int omcPick135 = Math::rand() % 2;
+				if (omcPick135 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S135_0, CarPos, true);
+				else if (omcPick135 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S135_1, CarPos, true);
+			}
+			else
+			if (omcSirG == 136)
+			{
+				System::Log("OldMedicalCar siren v168 136");
+				int omcPick136 = Math::rand() % 2;
+				if (omcPick136 == 0)
+					soundID = Audio::PlaySample3D(OMC68_S136_0, CarPos, true);
+				else if (omcPick136 == 1)
+					soundID = Audio::PlaySample3D(OMC68_S136_1, CarPos, true);
 			}
 			else
 			// OldMedicalCar v168 siren end
