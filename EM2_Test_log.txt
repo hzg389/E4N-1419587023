@@ -1,2 +1,6 @@
-=== EM2 移植 试玩安装 ===
-游戏正开着，请先退出游戏，再双击一次。
+=== Project Nostalgia · EM2 M1 V10 + M2 V10 + CCFD / WG ===
+构建基线: Base V9 RC2 20261221 1834 (2). Offline candidate.
+找到 1 个 Project Nostalgia 模组目录。
+==== E:\SteamLibrary\steamapps\common\EMERGENCY 4 Deluxe\Mods\Project Nostalgia EM3
+已撤销。还原 319 个文件，移除 109 个安装新增文件。
+撤销完成。

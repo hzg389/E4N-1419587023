@@ -1,0 +1,123 @@
+﻿EM2 M2 V10  2026-12-21 19:25:07  PS 5.1.22621.4391
+本地排查记录。时间为本机时间。日志可能含路径，转发前请检查。
+=== Project Nostalgia #1 ===
+Models\Objects\OMC_M2\omc_m2_terrace.v3o  MISSING
+Maps\omc_em2_02.eft  MISSING
+Models\Objects\OMC_M2\stone.tga  MISSING
+Scripts\Game\Mission\em2m02.script  MISSING
+Models\Objects\OMC_M2\trim.tga  MISSING
+Models\Objects\OMC_M2\omc_m2_cabinboat.v3o  MISSING
+Models\Objects\OMC_M2\hull.tga  MISSING
+Models\Objects\OMC_M2\glass.tga  MISSING
+Maps\omc_em2_02.e4m  MISSING
+Prototypes\Objects\OMC_M2\omc_m2_terrace.e4p  MISSING
+Prototypes\Objects\OMC_M2\omc_m2_cabinboat.e4p  MISSING
+Models\Objects\OMC_M2\deck.tga  MISSING
+Scripts\Game\Command\em2_m2_commands.script  MISSING
+Maps\omc_em2_02.dds  MISSING
+Models\Objects\OMC_M2\blue.tga  MISSING
+script: Scripts\Game\Mission\em2m02.pscript
+logfile.txt  2026-12-21 18:48:48
+No V10 marker in last 3000 lines; the log may predate V10.
+--- M2 and recent errors ---
+cursor mod:UI/Game/Icons/Cursor/MoveToFieldHouse.dds not found
+command icon mod:UI/Game/Icons/Commands/TutThrow_disable.dds not found
+command icon mod:UI/Game/Icons/Commands/TutThrow_normal.dds not found
+command icon mod:UI/Game/Icons/Commands/TutThrow_over.dds not found
+command icon mod:UI/Game/Icons/Commands/TutThrow_mousedown.dds not found
+cursor mod:UI/Game/Icons/Cursor/TutThrow.dds not found
+command icon mod:UI/Game/Icons/Commands/Unload_disable.dds not found
+command icon mod:UI/Game/Icons/Commands/Unload_normal.dds not found
+command icon mod:UI/Game/Icons/Commands/Unload_over.dds not found
+command icon mod:UI/Game/Icons/Commands/Unload_mousedown.dds not found
+cursor mod:UI/Game/Icons/Cursor/Unload.dds not found
+command icon mod:UI/Game/Icons/Commands/PcmdUseHazmat_disable.dds not found
+command icon mod:UI/Game/Icons/Commands/PcmdUseHazmat_normal.dds not found
+command icon mod:UI/Game/Icons/Commands/PcmdUseHazmat_over.dds not found
+command icon mod:UI/Game/Icons/Commands/PcmdUseHazmat_mousedown.dds not found
+cursor mod:UI/Game/Icons/Cursor/PcmdUseHazmat.dds not found
+command icon mod:UI/Game/Icons/Commands/M08Use_disable.dds not found
+command icon mod:UI/Game/Icons/Commands/M08Use_normal.dds not found
+command icon mod:UI/Game/Icons/Commands/M08Use_over.dds not found
+command icon mod:UI/Game/Icons/Commands/M08Use_mousedown.dds not found
+cursor mod:UI/Game/Icons/Cursor/M08Use.dds not found
+Loading vehicle mod:Units/Vehicles/Ambulance/240omc_heli_h13/...
+Loading vehicle mod:Units/Vehicles/Ambulance/241omc_heli_mi2/...
+Loading vehicle mod:Units/Vehicles/Ambulance/242omc_heli_h34/...
+Loading vehicle mod:Units/Vehicles/Ambulance/268omc_ccfd_invalid_coach_60s/...
+Loading vehicle mod:Units/Vehicles/Police/184omc_heli_bell47/...
+Loading vehicle mod:Units/Vehicles/Police/185omc_heli_hiller/...
+Loading vehicle mod:Units/Vehicles/Police/186omc_heli_s55/...
+Loading vehicle mod:Units/Vehicles/Police/187omc_heli_bell204/...
+!VVideoPlayer::PlayVideo(): file '' not found
+!UIStaticBitmap::ChangeBitmap: failed to load 'mod:ui/game/loading/bg_m82.dds'
+Load mission mod:Scripts/Game/Mission/em2m02.script
+|Loading Model mod:Models\Houses\Town - Apartment\singlefamily11.v3o
+|Loading Model mod:Models\Objects\HouseChildren\singlefamily11_balcony.v3o
+|Loading Model mod:Models\Objects\HouseChildren\singlefamily11_balcony02.v3o
+|Loading Model mod:Models\Objects\HouseChildren\singlefamily11_funnel.v3o
+|Loading Model mod:Models\Objects\HouseChildren\singlefamily11_flowerpot_big.v3o
+|Loading Model mod:Models\Objects\HouseChildren\singlefamily11_gazebo.v3o
+|Loading Model mod:Models\Objects\HouseChildren\singlefamily11_small.v3o
+|Loading Model mod:Models\Objects\HouseChildren\singlefamily11_window_big.v3o
+|Loading Model mod:Models\Persons\Civil\soldier01.v3o
+!EM2M2V9 01 Start RC2
+!EM2M2V9 02 objectives timers
+!EM2M2V9 03 yacht deferred
+!EM2M2V9 04 people
+!EM2M2V9 05 Start done
+!EM2M2V9 06 first tick
+!EM2M2V9 07 countdown
+!EM2M2V9 08 commands
+!EM2M2V9 09 first tick done
+!EM2M2V9 14 negotiation complete
+!EM2M2V9 13 police helicopter detected
+!EM2M2V9 10 witness command
+!EM2M2V9 11 launch
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 16 patrol
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 16 patrol
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+!EM2M2V9 21 boat position readback OK
+--- last 30 lines ---
+--- load time profile begin ---
+--- load time profile end ---
+Destroy Network...
+Deleting units...
+Destroy XGUI...
+Destroy Audio...
+Destroy GameFramework...
+Destroy GFX...
+Destroy Vision...
+|VisMain_cl::DeInit
+
+|DeInitializing Object Data...
+
+|DeInitializing World Data...
+
+|DeInitializing Surface and Texture Data...
+
+|Dump resources...
+
+|...no resource leaks.
+
+|Deallocated fast Geometry Buffer.
+
+Destroy Input...
+Destroy Scriptscheduler...
+Destroy Timer...
+Destroy Screen...
+Destroy UpdateChain...
+Destroy Console...
+Destroy Filesystem...

@@ -1,0 +1,121 @@
+﻿file	Scripts\Game\Mission\em2m01.script	a50d879412dc875722dd240dad3280d6ed31a920333370151943f891b9a7edeb
+file	Maps\omc_em2_01.e4m	b246a1de37e6a4a981e1d94d4311aca6a0aff0a398d4e8131e37a68e309e07c6
+file	Maps\omc_em2_01.eft	8f541fd632d4572d8956ce5053bfd2afb2a0cb198082735d58e5bb4852b59c16
+file	Maps\omc_em2_01.dds	873d9cee07f4fa421eb24110abd44811d88089bb2a3f9b85cf2f13ee89926eb7
+file	Scripts\Game\Command\em2_commands.script	3ca5e36a79b6e0f731a5525ef40f9a63f00c45937bcdbba899ed47c9bfc4bcf8
+file	Scripts\Game\Command\em2_m2_commands.script	2d4b08d3606e9953f406584469c765f48dc382ee4cc133aa35192f8b293ab210
+file	Scripts\Game\Mission\em2m02.script	af1d3d817d291f75f8932f4c4cc910060108870593e046da51c007fafe70058f
+file	Maps\omc_em2_02.dds	b48f521af6db7a9f4a3be3b044835d771d8ea68e4391b917c73ed28df33fc186
+file	Maps\omc_em2_02.eft	9c88ede9f5fabc89d105024dbaec0edf9f7072766b1719fc4467ac600560f358
+file	Maps\omc_em2_02.e4m	f18703fb631b79c336cb6a5347dfa0456b5bd5e16cff986838a3be9202efac6b
+newfile	Models\Objects\Bahn\Andreaskreuz2.png	5e75332c3737645f3a9a30cb9b888f794a74da75084c9a5b27ff771ecc09f4de
+newfile	Models\Objects\Bahn\Andreaskreuz2.v3o	e0f8344b7bd9324314a24d652db3b3f1677b1b26c45bb63b1abea5c933a8821f
+newfile	Models\Objects\Bahn\Barke_160m.v3o	26b504aff58093c08172075d39e26f36d45acae8ca95ec6a09d1defc9a42db26
+newfile	Models\Objects\Bahn\Barke_240m.v3o	86397cb8e98f85b9e03a1c5884d4797b56dda2a742267c31b5a30fc53bc61199
+newfile	Models\Objects\Bahn\Barke_80m.v3o	e63b928b933191be8b6d9f81c7bbaea803d063413cff7319cc04a5f3a8edb6fd
+newfile	Models\Objects\Bahn\Gleis_2er.v3o	3d9d0a70d3e939f49132a1a38fde3ac69cceca7a2fdc639ed263a6c325946e98
+newfile	Models\Objects\Bahn\HP1.PNG	db191f80a1a4c20d20c4757ece455a8fab9a8382893256f6f921e8300d8ee12f
+newfile	Models\Objects\Bahn\HP1.v3o	18218068ab7dd9946c54814c61f6a6de05c3acc056b4f77b3d5c55debde19503
+newfile	Models\Objects\Bahn\HP2.PNG	b7e93a3819bbc1ed9f1937e41197e81eac8f13b831ade06fc85ff5f1870964ef
+newfile	Models\Objects\Bahn\HP2.v3o	c30d3725cfe2d4ed7f2957f3004aedc03cd2d9aec10530d54e9c04be319f8be6
+newfile	Models\Objects\Bahn\VR1.PNG	51d15a0362485f5186a0d4504f6d121b950e7a48bced2f2778f8b7f739a619a5
+newfile	Models\Objects\Bahn\VR1.v3o	1cedf0a9a829ae13c605dfcc9173d3708506d777bcba19a826a2c8b58109c2ca
+newfile	Models\Objects\Bahn\VR4.PNG	af3e003fea105aeb3c6c3a39e88393396e509cc6a41708bbc139816aeb04e6f0
+newfile	Models\Objects\Bahn\VR4.v3o	67230370e818bf07591145bd5a734152f24f2e5b4c6b246b1418b04cc263837a
+newfile	Models\Objects\Bahn\bahnschild02.PNG	27dadb950d94930e4d4373d0dce414a675b2eed1b9ccd704c87fa032da6bb07d
+newfile	Models\Objects\Bahn\bahnschild02.v3o	8c86bf5e171b3649c7805a508362e960145d8346f93c238b79c3c284d1adb948
+newfile	Models\Objects\Bahn\barke160m.PNG	f67e258c4f2d0b290c976dcc2a0db3e07816f3e5714551c025b53bbbdd872fef
+newfile	Models\Objects\Bahn\barke240m.PNG	40d8ba21b353f04327adb28eb2710b9e960d2da90b101bf52ecf4c4c3c369a7d
+newfile	Models\Objects\Bahn\barke80m.PNG	c90cd50fad27f21f91f65b02405ee4a6439f101af946c128b346aeaf46877d14
+newfile	Models\Objects\Bahn\betonschienen.png	d7d93d639539a36223714b5ffe2c46a251b1ef532e2e119b3084f2ad3528e0b2
+newfile	Models\Objects\Bushes\bush04_a2.V3O	d04489258e88f49ba1059736a202ce74a9cc01a048df3e04c5017b60915425c2
+newfile	Models\Objects\Bushes\bush04_a3.V3O	52321346fb9e6034d5ae74d8454dfddfc4af3e9a8ba594036de391bf66db480b
+newfile	Models\Objects\Bushes\bush04b.dds	2926625047dfc4291b504388c4fef7a45bb7c77afa3f2f98081435a3d0757ccf
+newfile	Models\Objects\Bushes\bush04c.dds	dd1eb84966c4c7921566046145c28326581cc395b93bb91f8125eac457348a5b
+newfile	Models\Objects\Trees\bush03c.dds	5fead2d8b51a4bc20858c4fed7714f670471051f26cd98c5e08862780d163613
+newfile	Models\Objects\Trees\enbankmentfrags01.dds	dbc0ed1ffe6b42fe7f436a02668cc47682aa04e1383d27d29e3e4998fa4c022a
+newfile	Models\Objects\Trees\enbankmentfrags03.dds	6f3f540574c646069f4936270b3ff39d5c6c23149b5a26ae5e65b30999e0bca5
+newfile	Models\Objects\Trees\forest04.V3O	5c179eacbf1b712782a6e725e5537cd29a747a153b580e5383339490d45e54ac
+newfile	Models\Objects\Trees\foresttree01.dds	74fdaca4aeddfdec4cf9a5f2f469f4e3b7da113db660c57685bfbee711e31b55
+newfile	Models\Objects\Trees\foresttree02.dds	e2dd0db240679631a45fa3f045ae0fe76c170d0f8b28cfca812b4dd7f74c8ddc
+newfile	Models\Vehicles\Train\BR 111 095-6.v3o	eba9e210949dbf415b108c10c33eac61126060c4e23206c04a699b52275d24e6
+newfile	Models\Vehicles\Train\BR111.PNG	62cb802968522403eb881756deccb068fe68f01eeefde941fd2e1c4ceaac96fe
+newfile	Models\Vehicles\Train\BR111.v3o	9c45dad5561f54528bdd7c1204ad56e9a491309a160d9158d7c877fd46bb9133
+newfile	Models\Vehicles\Train\BR_111.png	12f2bca0b5d8f065c51cf53239ffb57547d89505b7a2f008a85c8d24e3f74f55
+newfile	Models\Vehicles\Train\n-wagen_regio.v3o	47677356251301a6ba0df97b7b19a9951f91b1545b01feece6eb44ffd15b8eec
+newfile	Models\Vehicles\Train\n-wagen_silberling.PNG	efea4e956dda9be5096ea99297c6460730ac1e5527898cf5f709e89cd2d2b84f
+newfile	Models\Vehicles\Unfall PKW\Landrover_Wrack01.dds	857e8ad702d6870df94d50b9b36547b7382b6273ce3969fb742ac3bec05e32b3
+newfile	Models\Vehicles\Unfall PKW\Landrover_Wrack01.v3o	a0738f2a23a7be2a498b74537726cab92cd752b53beb1c2dc8b1dc90d6306df1
+newfile	Models\Vehicles\Unfall PKW\Landrover_Wrack01_sliceable_door01.v3o	51080de70e81990bbc0fcc5853ce891c86bc3ac31500b7c374877e04b216c647
+newfile	Models\Vehicles\Unfall PKW\Landrover_Wrack01_wheel.dds	f206e7daeb73b889bcb3541c03f9025c57268012f032a52391176ae7d72e2b57
+newfile	Prototypes\Objects\Bahn\2er Gleis.e4p	d61155584a5ba840e876873aa0db76643de17543ae4feb249ec03b6d0b4eabb3
+newfile	Prototypes\Objects\Bahn\Andreaskreuz.e4p	9c7dcc5922ecae4772c03d1d2396d65b471e0dfb282008c052bcfa3125479cbb
+newfile	Prototypes\Objects\Bahn\Barke_160m.e4p	4aa49a0331f8cca9fd01baee21460be0aa795054a71295f9cfecd05f7f6a4373
+newfile	Prototypes\Objects\Bahn\Barke_240m.e4p	03ac0d7a9bd04920fe01e8acedf01f362ecf1db3482929ee50121f2344828226
+newfile	Prototypes\Objects\Bahn\Barke_80m.e4p	2cde40966860bc7ca2aa9ac1fa5eb107da91e3e7ed33fa79979dfc4268e07e58
+newfile	Prototypes\Objects\Bahn\Hp1.e4p	fc00564fb4d161852a0d965ab1e378bfa278161f83bdaa10d49602f9adb5716a
+newfile	Prototypes\Objects\Bahn\Hp2.e4p	a9f7668f268bc774f6acd0a3dd063a4d0b52e8437c4fdbcb5756055471021d4b
+newfile	Prototypes\Objects\Bahn\Schild01.e4p	6fba078e1690de244f2a128562eb0a6596a5ed6db3c526972e2c6d9e2e60fb91
+newfile	Prototypes\Objects\Bahn\Vs1.e4p	65a70be4bcaaee9a256392abdb33dfebee57507e955b0d70d89e02eb24a85c53
+newfile	Prototypes\Objects\Bahn\Vs2.e4p	698a4567bded39f573f3bbd063b72b3b2d0975cfca93b1bc91d8d27375e3d4d1
+newfile	Prototypes\Objects\Bushes\bush04_c.e4p	30881be784ec0101fb88b3afa63cb898bf7922959df24a665a9297b94c1eef16
+newfile	Prototypes\Objects\Bushes\bush04_d.e4p	2d76a080e44d1b9854806e0fe44388b18e4bfd0749995f92ef9849603cb0f180
+newfile	Prototypes\Objects\Trees\forest04.e4p	eec7f374d561f854d47cfdb24695d2b268c59986dc0bb20a2ae23022765de93c
+newfile	Prototypes\Vehicles\Train\Lok01a.e4p	f203a43ae801236303e5d2d01e30f3d4e93cde390dda502fee5815e21cae033a
+newfile	Prototypes\Vehicles\Train\Lok01b.e4p	30dcb2aba47569201b7aab69fd8a5c1a3ffc29fef7a09d1c2e67e2423a0d430c
+newfile	Prototypes\Vehicles\Train\Regio01.e4p	c129a07a16d401218cf9297981934651eb6aefc9e27504d17b3033fac77941cc
+newfile	Prototypes\Vehicles\Wrecks_sliceable\landrover_wreck01.e4p	6b4be54fc23fc1f5ca66187eab25407a25a48a1cdbf1afd42d17d261117cb55b
+newfile	Prototypes\Vehicles\Wrecks_sliceable\landrover_wreck_door01.e4p	d553fd3934a33f4b49efa4099fc5df40503308d904527d98bb97b37bcf0f3cbf
+newfile	Textures\Coronas\_corona_bluelight_orange_old.tga	0644f7e6e5f77a0c8b709a171ceca220015f869bedfbe585ff28d4636bc54e73
+newfile	Textures\Coronas\new_corona_orange.tga	aa8ac91141003effcddae67649c1dcf7e09cba858ab047fde06aab1d95ab27f5
+newfile	Textures\Coronas\new_corona_red1.tga	4d8b5508fa57522932cf223771f2e56da087cdac4699f1cc5233790307d8eb06
+newfile	Textures\Lightmaps\rectangle2.tga	b0f72877d0bed1e388f875562a389fd7edb4e993782ad6cf55ced33ee431a0fc
+campaign	81	<mission name="MISSION81" index="81" order="{ORDER}" hasCampaign="0" budget="10000" map="mod:Maps/omc_em2_01.e4m" script="mod:Scripts/Game/Mission/em2m01.script" video=""/>
+lang	missiontitles.xml	MISSION81	EM2 1: Accident at an unguarded railway crossing
+lang	mission.xml	ID_81	A car has been hit by a train at an unguarded crossing. The engine driver is injured and the car driver is trapped in his car. Take care of the victims. Then remove the car wreck from the tracks. Another train is on its way: switch the railway signal to stop in time!
+lang	missiontips.xml	M81_TIPS	- To stop the oncoming train, switch the train signal to stop as soon as possible: stop button, then the signal box by the track.\n- The car driver is trapped in the wreck: cut him out with the rescue shears.\n- The engine driver is injured: treat him and take him away.\n- Tow the car wreck away.
+lang	objectives.xml	EM2M01_SIGNAL	Switch the railway signal to stop (select a unit or vehicle, click the stop button, then the signal box by the track)
+lang	objectives.xml	EM2M01_TREAT	Treat the injured and take them away
+lang	objectives.xml	EM2M01_TREE	Cut down the tree that blocks the way
+lang	objectives.xml	EM2M01_TOW	Tow the car wreck away
+lang	hints.xml	EM2M01_HINT_CUT	People can be cut out of cars with the rescue shears.
+lang	hints.xml	EM2M01_HINT_DOC	Victims have to be treated by an emergency doctor and then be taken away by the paramedics.
+lang	hints.xml	EM2M01_HINT_SIGNAL	To stop the oncoming train, switch the train signal to stop as soon as possible: stop button, then the signal box by the track.
+lang	hints.xml	EM2M01_HINT_SWITCHED	Signal switched.
+lang	hints.xml	EM2M01_HINT_TRAIN	A train hit the scene of the accident.
+lang	hints.xml	EM2M01_HINT_TREE	To get the tow truck to the scene, first cut down the tree that blocks the way. Equip a fireman with a chainsaw.
+lang	command.xml	PcmdEM2SetSignal	Switch the railway signal to stop
+campaign	82	<mission name="MISSION82" index="82" order="{ORDER}" hasCampaign="0" budget="15000" map="mod:Maps/omc_em2_02.e4m" script="mod:Scripts/Game/Mission/em2m02.script" video=""/>
+lang	missiontitles.xml	MISSION82	EM2 2: Elite soldier threatens his family
+lang	mission.xml	ID_82	An elite soldier is threatening to blow himself and his child up with a hand grenade. His wife has left him for another man and has broken off all contact. His only demand is to talk to his wife. Dissuade him from doing what he plans and prevent other people from being injured.
+lang	missiontips.xml	M82_TIPS	- Send a detective or psychologist to the house below the balcony. Keep other officers back.\n- Fly an officer to the island and stand beside a woman at the pool for six seconds.\n- The boat returns automatically. Stand beside the mother at the town quay and clear her way home.
+lang	objectives.xml	EM2M02_TALK	Negotiate with the soldier using a detective or psychologist
+lang	objectives.xml	EM2M02_FIND	Find out where his wife is (ask the women on the island)
+lang	objectives.xml	EM2M02_YACHT	Wait for the boat to reach the town quay
+lang	objectives.xml	EM2M02_BRING	Bring the wife to her husband
+lang	hints.xml	EM2M02_HINT_START	Send a detective or psychologist to the house below the balcony. Keep other officers back.
+lang	hints.xml	EM2M02_HINT_TALKED	She went to the island. You have three minutes to bring her back.
+lang	hints.xml	EM2M02_HINT_PSY	Have a negotiator or detective wait at the foot of the balcony to gain three minutes.
+lang	hints.xml	EM2M02_HINT_HELI	Fly an officer to the lawn west of the island villa in a police helicopter.
+lang	hints.xml	EM2M02_HINT_FIND	Ask people on the island about the elite soldier&apos;s wife&apos;s whereabouts.
+lang	hints.xml	EM2M02_HINT_YACHT	The boat is returning automatically. Meet the mother at the town quay.
+lang	hints.xml	EM2M02_HINT_STOP	The white boat is turning toward the quay.
+lang	hints.xml	EM2M02_HINT_DOCKED	Have an officer stand beside the mother at the quay for six seconds.
+lang	hints.xml	EM2M02_HINT_WIFE	My daughter is up there. Let me speak to him.
+lang	hints.xml	EM2M02_HINT_WON	The elite soldier gives up.
+lang	hints.xml	EM2M02_HINT_GETOUT	Get back! I have my hand on the switch!
+lang	hints.xml	EM2M02_HINT_BOOM	The elite soldier made his threats reality.
+lang	hints.xml	EM2M02_HINT_ARRESTED	Civilians were arrested.
+lang	command.xml	PcmdEM2M2Talk	Negotiate at the house or terrace
+lang	command.xml	PcmdEM2M2Ask	Question island witness
+unitallow	82	(?i)\\police\\.*(heli|phc|hubschrauber)|(heli|phc|hubschrauber).*\\police\\|psycholog|negotiat|verhandl|profiler|omc_p_detective_|omc_heli_(bell47|hiller|s55|bell204)\\
+file	Models\Objects\OMC_M2\blue.tga	3b013ac1c4c0fb4fa9c5548dcf32b3931e954c66e48c2f21a1a381e5a4603107
+file	Models\Objects\OMC_M2\deck.tga	2e5fd62f577b4bf11a7755869ac6270975996b06ef2f21d2caf4399e619b535c
+file	Models\Objects\OMC_M2\glass.tga	9dfa5fab557e917c945e5b61cb62a68b7ac51272ec38ad97ba052678a7d4c492
+file	Models\Objects\OMC_M2\hull.tga	6c12b730d639bd79529d2a7885e3e7a9a4e95f8b4424a74b1c1a2c93e79a075e
+file	Models\Objects\OMC_M2\omc_m2_cabinboat.v3o	d709a90876ee2029a2fdf0a49fd7fac8cd13850e19b062b8319a6f2d20cd3c61
+file	Models\Objects\OMC_M2\omc_m2_terrace.v3o	dba196bf19ff2d4bee83a39a8353ba6be2dd273a26b18e144029c1370ebba54b
+file	Models\Objects\OMC_M2\stone.tga	137516afa199369ccaa31759d05d78ada878f09610695864ecd07673d73c754f
+file	Models\Objects\OMC_M2\trim.tga	f50f587ae559680f394fbc2d61fc03f23c688356ec98ba032d9d002cc58c5606
+file	Prototypes\Objects\OMC_M2\omc_m2_cabinboat.e4p	3d00c0fa113d2799968c6980a6181a46951c6b24c45c03fe4cc1fb92492cdb95
+file	Prototypes\Objects\OMC_M2\omc_m2_terrace.e4p	2efd1d32abeb521fc6db42aabdeb880c0a4f383ea39c35f157343b5b3b9f51b5
